@@ -1,0 +1,609 @@
+/* ==========================================================================
+   AnjoNexus — Kanban (quadro, cards e modais de proposta/anexos)
+   Requer: tokens.css, base.css, componentes.css, layout.css
+   ========================================================================== */
+
+/* Apelidos para estilos embutidos antigos do script do Kanban (style="…var(--text-muted)…") */
+.app-shell,
+.modal-overlay {
+    --text-main: var(--cor-texto);
+    --text-muted: var(--cor-texto-2);
+    --text-subtle: var(--cor-texto-3);
+    --border-subtle: var(--cor-borda);
+    --bg-surface-hover: var(--cor-superficie-2);
+    --accent-action: var(--cor-primaria-texto);
+}
+
+/* ------------------------------ Topo ------------------------------------ */
+.kanban-top-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--esp-4);
+    padding: var(--esp-8) var(--esp-10) var(--esp-4);
+}
+
+.kanban-cabecalho {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+}
+
+.kanban-actions-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.kanban-carregando {
+    padding: var(--esp-8);
+}
+
+/* ------------------------------ Quadro ---------------------------------- */
+.kanban-container {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--esp-4);
+    padding: var(--esp-2) var(--esp-10) var(--esp-10);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--esp-10);
+}
+
+.kanban-column {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 18.5rem;
+    width: 18.5rem;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-lg);
+    background: var(--cor-superficie-2);
+    transition: border-color var(--duracao-rapida) var(--curva-padrao),
+                background-color var(--duracao-rapida) var(--curva-padrao);
+}
+
+.kanban-column.drag-over {
+    border-color: var(--cor-primaria);
+    background: var(--cor-primaria-suave);
+}
+
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-2);
+    padding: var(--esp-4) var(--esp-4) var(--esp-2);
+}
+
+.column-title {
+    font-size: var(--texto-md);
+    font-weight: var(--peso-forte);
+}
+
+.column-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding: 0 var(--esp-2);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+    font-variant-numeric: tabular-nums;
+}
+
+.column-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    min-height: 10rem;
+    padding: var(--esp-2) var(--esp-3) var(--esp-4);
+}
+
+/* Computador: o quadro ocupa a altura que sobra da tela, então a barra de rolagem
+   horizontal fica sempre no rodapé; cada coluna rola na vertical por dentro.
+   (Até 900px, o mobile-adaptive.css já faz o equivalente.) */
+@media (min-width: 901px) {
+    .main-content {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .kanban-container {
+        flex: 1;
+        min-height: 0;
+        overflow-y: hidden;
+        padding-bottom: var(--esp-4);
+    }
+
+    .kanban-column {
+        max-height: 100%;
+        min-height: 0;
+    }
+
+    .column-body {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}
+
+/* ------------------------------ Cards ----------------------------------- */
+.kanban-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+    padding: var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+    box-shadow: var(--sombra-sm);
+    cursor: grab;
+    transition: border-color var(--duracao-rapida) var(--curva-padrao),
+                box-shadow var(--duracao-media) var(--curva-padrao),
+                transform var(--duracao-media) var(--curva-padrao);
+}
+
+.kanban-card:hover,
+.kanban-card:focus-visible {
+    border-color: var(--cor-primaria-suave-borda);
+    box-shadow: var(--sombra-camada);
+}
+
+.kanban-card:focus-visible {
+    outline: 2px solid var(--cor-foco);
+    outline-offset: 2px;
+}
+
+.kanban-card.dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+    transform: rotate(-1.5deg);
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--esp-2);
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-1);
+}
+
+.btn-card-del {
+    margin: calc(-1 * var(--esp-2)) calc(-1 * var(--esp-2)) 0 0;
+    color: var(--cor-texto-3);
+}
+
+.btn-card-del:hover {
+    color: var(--cor-erro);
+}
+
+.card-title {
+    font-size: var(--texto-md);
+    font-weight: var(--peso-forte);
+    line-height: var(--altura-linha-titulo);
+}
+
+.card-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-2);
+    padding-top: var(--esp-2);
+    border-top: 1px solid var(--cor-borda);
+    font-size: var(--texto-sm);
+}
+
+.card-budget {
+    color: var(--cor-texto-2);
+    font-weight: var(--peso-semi);
+}
+
+.match-score {
+    font-weight: var(--peso-forte);
+}
+
+.match-high { color: var(--cor-sucesso); }
+.match-medium { color: var(--cor-primaria-texto); }
+.match-low { color: var(--cor-aviso); }
+
+/* Botões de mover entre etapas: só no celular (mobile-adaptive.css os exibe) */
+.card-mobile-actions {
+    display: none;
+    gap: var(--esp-2);
+}
+
+/* Telas de toque/estreitas: botões para mover o card entre etapas sem arrastar */
+@media (max-width: 900px) {
+    /* .kanban-card na frente vence o display: none do mobile-adaptive.css, carregado depois */
+    .kanban-card .card-mobile-actions {
+        display: flex;
+        margin-top: var(--esp-3);
+        padding-top: var(--esp-3);
+        border-top: 1px solid var(--cor-borda);
+    }
+
+    .btn-card-move {
+        flex: 1;
+        justify-content: center;
+        min-height: var(--controle-md);
+    }
+}
+
+/* Selo de agência (mesma aparência do .selo) */
+.tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: 0 var(--esp-3);
+    border: 1px solid var(--cor-primaria-suave-borda);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria-texto);
+    font-size: 0.8125rem;
+    font-weight: var(--peso-semi);
+    white-space: nowrap;
+}
+
+.tag-manual {
+    border-color: var(--cor-borda);
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto-2);
+}
+
+/* ------------------------------ Modais ---------------------------------- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: var(--esp-4);
+    background: var(--cor-veu);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-card,
+.modal-detalhes-card {
+    display: flex;
+    flex-direction: column;
+    width: min(560px, 100%);
+    max-height: min(88vh, 900px);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-xl);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    box-shadow: var(--sombra-lg);
+    overflow: hidden;
+    animation: surgir var(--duracao-media) var(--curva-padrao);
+}
+
+.modal-card {
+    gap: var(--esp-4);
+    padding: var(--esp-6);
+    overflow-y: auto;
+}
+
+.modal-detalhes-card {
+    width: min(760px, 100%);
+}
+
+.modal-title {
+    font-size: var(--texto-xl);
+    font-weight: var(--peso-forte);
+}
+
+.modal-detalhes-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    padding: var(--esp-5) var(--esp-6);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.modal-detalhes-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-5);
+    padding: var(--esp-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.modal-actions,
+.detalhes-footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--esp-3);
+}
+
+.detalhes-footer-actions {
+    justify-content: space-between;
+    padding-top: var(--esp-4);
+    border-top: 1px solid var(--cor-borda);
+}
+
+/* Campos (nomes antigos mapeados para o visual do design system) */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+}
+
+.form-label {
+    color: var(--cor-texto);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    width: 100%;
+    min-height: var(--controle-md);
+    padding: 0 var(--esp-4);
+    border: 1px solid var(--cor-borda-controle);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: var(--texto-md);
+}
+
+.form-textarea {
+    min-height: 6rem;
+    padding: var(--esp-3) var(--esp-4);
+    resize: vertical;
+}
+
+.form-input:focus-visible,
+.form-select:focus-visible,
+.form-textarea:focus-visible {
+    outline: 2px solid var(--cor-foco);
+    outline-offset: 1px;
+    border-color: var(--cor-primaria);
+}
+
+/* Detalhes do edital */
+.detalhes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: var(--esp-3);
+}
+
+.detalhes-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-1);
+    padding: var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie-2);
+}
+
+.detalhes-box-label {
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+}
+
+.detalhes-box-val {
+    font-weight: var(--peso-forte);
+}
+
+.detalhes-objetivo-box {
+    max-height: 16rem;
+    padding: var(--esp-4);
+    overflow-y: auto;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+    line-height: var(--altura-linha-corpo);
+    white-space: pre-line;
+}
+
+/* Arquivos e dados do card */
+.anexos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-4);
+}
+
+.anexos-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    padding: var(--esp-5);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-lg);
+    background: var(--cor-superficie-2);
+}
+
+.anexos-panel-title {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-size: var(--texto-md);
+    font-weight: var(--peso-forte);
+}
+
+.upload-limit-box {
+    font-size: var(--texto-sm);
+    color: var(--cor-texto-2);
+}
+
+.upload-limit-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.upload-limit-alert {
+    display: none;
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--cor-erro-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-erro-suave);
+    color: var(--cor-erro);
+    font-size: var(--texto-sm);
+}
+
+.upload-limit-alert.active {
+    display: block;
+}
+
+.upload-dropzone {
+    display: grid;
+    place-items: center;
+    padding: var(--esp-6);
+    border: 2px dashed var(--cor-borda-forte);
+    border-radius: var(--raio-lg);
+    background: var(--cor-superficie);
+    text-align: center;
+    transition: border-color var(--duracao-rapida) var(--curva-padrao);
+}
+
+label.upload-dropzone {
+    gap: var(--esp-2);
+    cursor: pointer;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-within {
+    border-color: var(--cor-primaria);
+}
+
+.upload-dropzone:focus-within {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+.kanban-upload-icone {
+    color: var(--cor-primaria-texto);
+    font-size: 2rem;
+}
+
+.upload-dropzone-title {
+    font-weight: var(--peso-semi);
+}
+
+.upload-dropzone-hint {
+    color: var(--cor-texto-3);
+    font-size: var(--texto-sm);
+}
+
+.anexo-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+    font-size: var(--texto-sm);
+}
+
+.anexos-vazio {
+    padding: var(--esp-4);
+    text-align: center;
+}
+
+.anexo-item-card span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.anexo-item-card button {
+    min-height: var(--controle-sm);
+    padding: 0 var(--esp-3);
+    border: 1px solid var(--cor-borda-forte);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+    cursor: pointer;
+}
+
+.anexo-item-card button:hover {
+    border-color: var(--cor-primaria-texto);
+}
+
+/* ---------------------------- Responsivo -------------------------------- */
+@media (max-width: 900px) {
+    .anexos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .kanban-top-bar {
+        padding: var(--esp-5) var(--esp-4) var(--esp-3);
+    }
+
+    .kanban-container {
+        padding: var(--esp-2) var(--esp-4) var(--esp-8);
+        scroll-snap-type: x mandatory;
+    }
+
+    .kanban-column {
+        flex-basis: 85vw;
+        width: 85vw;
+        scroll-snap-align: start;
+    }
+
+    .kanban-actions-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .kanban-actions-box .btn {
+        justify-content: center;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .kanban-actions-box .btn-primario {
+        grid-column: 1 / -1;
+    }
+}
+
+#modalDadosCard .modal-corpo { padding-bottom: var(--esp-6); }
+#modalDadosCard .anexos-panel { min-width: 0; }

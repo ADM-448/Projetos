@@ -1,0 +1,1105 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Kanban — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <script>
+        if (!localStorage.getItem('token_autenticacao')) {
+            window.location.replace('login.html');
+        }
+        try {
+            const user = JSON.parse(localStorage.getItem('usuario_logado') || '{}');
+            if (user?.perfil_acesso === 'admin_global') {
+                window.location.replace('admin-dashboard.html');
+            }
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/layout.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/kanban.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/mobile-adaptive.css?v=20261218">
+</head>
+
+<body>
+    <svg style="display: none;">
+        <symbol id="icon-menu" viewBox="0 0 24 24">
+            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <path
+                d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24">
+            <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+        </symbol>
+        <symbol id="icon-history" viewBox="0 0 24 24">
+            <path
+                d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z" />
+        </symbol>
+        <symbol id="icon-kanban" viewBox="0 0 24 24">
+            <path
+                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7V7h2v10zm4-5h-2V7h2v5zm4 3h-2V7h2v8z" />
+        </symbol>
+        <symbol id="icon-plus" viewBox="0 0 24 24">
+            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24">
+            <path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" />
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <path
+                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+        </symbol>
+        <symbol id="icon-back" viewBox="0 0 24 24">
+            <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />
+        </symbol>
+    </svg>
+
+    <div class="app-shell">
+    <aside class="sidebar collapsed" id="sidebar"></aside>
+
+    <main class="main-content">
+        <header class="top-navbar">
+            <div class="header-left-slot">
+                <button id="btnMobileMenu" class="btn-abrir-menu-mobile" type="button" aria-label="Abrir menu de navegação">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                </button>
+                <div class="page-brand-context">
+                    <span class="brand-symbol-mini" aria-hidden="true">
+                        <i class="ph ph-kanban" aria-hidden="true"></i>
+                    </span>
+                    <span class="page-brand-title">Kanban</span>
+                </div>
+                <button id="btnAlternarTema" class="btn btn-fantasma btn-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+                    <i class="ph ph-moon" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div id="container-seletor-global-kanban"></div>
+        </header>
+
+        <!-- Cabeçalho da página e ações do quadro -->
+        <div class="kanban-top-bar">
+            <div class="kanban-cabecalho">
+                <h1 class="pagina-titulo" id="boardTitle">Kanban</h1>
+                <p class="texto-apoio">Arraste os cards entre as etapas. Clique em um card para ver o edital, anexos e a minuta.</p>
+            </div>
+            <div class="kanban-actions-box">
+                <a class="btn" href="minutas.html" id="btnIrMinutas">
+                    <i class="ph ph-file-text" aria-hidden="true"></i>
+                    <span>Minutas</span>
+                </a>
+                <button type="button" class="btn btn-primario" id="btnOpenModal">
+                    <i class="ph ph-plus" aria-hidden="true"></i>
+                    <span>Novo card</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- KANBAN BOARD CONTAINER -->
+        <div class="kanban-container" id="kanbanBoard">
+            <p class="texto-apoio kanban-carregando">Carregando o quadro…</p>
+        </div>
+    </main>
+    </div>
+
+    <!-- MODAL DE NOVO CARD -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <h2 class="modal-title">Novo card</h2>
+            <div class="form-group">
+                <label class="form-label">Título da Proposta / Edital</label>
+                <input type="text" id="inputCardTitle" class="form-input" placeholder="Ex: Proposta FINEP - Tecnova">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Nome da Startup</label>
+                <input type="text" id="inputStartup" class="form-input" value="Startup X"
+                    placeholder="Nome da startup cliente">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Coluna Inicial</label>
+                <select id="selectColumn" class="form-select"></select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Descrição / Observações</label>
+                <textarea id="inputCardDesc" class="form-textarea" rows="3"
+                    placeholder="Anotações preliminares..."></textarea>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-fantasma" id="btnCancelModal">Cancelar</button>
+                <button type="button" class="btn btn-primario" id="btnSaveCard">Criar card</button>
+            </div>
+        </div>
+    </div>
+
+    <dialog id="modalDadosCard" class="modal modal-largo" aria-labelledby="tituloDadosCard">
+        <header class="modal-cabecalho">
+            <h2 id="tituloDadosCard" class="modal-titulo">Dados e anexos do card</h2>
+            <button type="button" class="btn btn-fantasma btn-icone" id="fecharDadosCard" aria-label="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button>
+        </header>
+        <div class="modal-corpo anexos-grid">
+            <section class="anexos-panel pilha">
+                <h3 class="cartao-titulo">Dados do card</h3>
+                <div><span class="campo-rotulo">Edital</span><p id="tituloEditalCard"></p></div>
+                <label class="campo" for="inputValorProjetoCard"><span class="campo-rotulo">Valor estimado (opcional)</span>
+                    <input id="inputValorProjetoCard" class="entrada" placeholder="Ex. R$ 350.000,00"></label>
+                <label class="campo" for="txtNotasInternasCard"><span class="campo-rotulo">Status da documentação e pendências (opcional)</span>
+                    <textarea id="txtNotasInternasCard" class="area-texto" rows="4"></textarea></label>
+                <button type="button" class="btn btn-primario" id="btnSalvarDadosCard">Salvar dados do card</button>
+            </section>
+            <section class="anexos-panel pilha">
+                <h3 class="cartao-titulo">Anexos</h3>
+                <p>Armazenamento do card · <strong id="textoUsoAnexosCard">0 MB</strong></p>
+                <label for="inputUploadArquivoCard" class="upload-dropzone">
+                    <input type="file" class="sr-only" id="inputUploadArquivoCard" aria-describedby="ajudaArquivo alertaLimiteUploadCard" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg">
+                    <i class="ph ph-cloud-arrow-up kanban-upload-icone" aria-hidden="true"></i>
+                    <span class="upload-dropzone-title">Clique para anexar arquivo</span>
+                    <span class="upload-dropzone-hint" id="ajudaArquivo">PDF, Word, Excel, CSV, TXT, PNG ou JPG, até 50 MB por arquivo</span>
+                </label>
+                <div id="alertaLimiteUploadCard" class="campo-erro" role="alert"></div>
+                <div id="listaAnexosCard" class="pilha-sm"></div>
+            </section>
+        </div>
+    </dialog>
+
+    <!-- MODAL DETALHES COMPLETOS DO EDITAL -->
+    <div class="modal-overlay" id="modalEditalDetalhesOverlay">
+        <div class="modal-detalhes-card">
+            <div class="modal-detalhes-header">
+                <div>
+                    <span id="detModalOrgTag" class="tag tag-finep" style="font-size: 0.8rem;">FINEP</span>
+                    <h2 id="detModalTitle"
+                        style="font-size: 1.15rem; font-weight: 600; margin-top: 6px; line-height: 1.3;">Nome do Edital
+                    </h2>
+                </div>
+                <button type="button" class="btn btn-fantasma btn-icone" id="btnCloseEditalDetalhesModal" aria-label="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button>
+            </div>
+            <div class="modal-detalhes-body">
+                <!-- GRID DE DADOS CHAVE -->
+                <div class="detalhes-grid">
+                    <div class="detalhes-box">
+                        <div class="detalhes-box-label">Orçamento Máximo</div>
+                        <div class="detalhes-box-val" id="detModalBudget" style="color: var(--cor-sucesso);">--</div>
+                    </div>
+                    <div class="detalhes-box">
+                        <div class="detalhes-box-label">Prazo de Submissão</div>
+                        <div class="detalhes-box-val" id="detModalDeadline" style="color: var(--cor-erro);">--</div>
+                    </div>
+                    <div class="detalhes-box">
+                        <div class="detalhes-box-label">Público-Alvo / Porte</div>
+                        <div class="detalhes-box-val" id="detModalTarget">--</div>
+                    </div>
+                    <div class="detalhes-box">
+                        <div class="detalhes-box-label">TRL / Nicho</div>
+                        <div class="detalhes-box-val" id="detModalNicho">--</div>
+                    </div>
+                </div>
+
+                <!-- OBJETIVO / CONTEÚDO EXTRAÍDO -->
+                <div>
+                    <label class="form-label" style="font-weight: 600; margin-bottom: 6px; display: block;">Objetivo e
+                        Diretrizes Oficiais do Edital:</label>
+                    <div class="detalhes-objetivo-box" id="detModalObjetivo">Carregando conteúdo...</div>
+                </div>
+
+                <!-- DOCUMENTOS EXIGIDOS -->
+                <div id="detModalDocsSection" style="display: none;">
+                    <label class="form-label" style="font-weight: 600; margin-bottom: 6px; display: block;">Documentos e
+                        Anexos Exigidos:</label>
+                    <div id="detModalDocsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+                </div>
+
+                <!-- BOTÕES DE AÇÃO -->
+                <div class="detalhes-footer-actions">
+                    <a href="#" id="detModalLinkOficial" target="_blank" class="btn btn-sm"
+                        style="text-decoration: none;">
+                        <i class="ph ph-arrow-square-out" aria-hidden="true"></i> Página oficial
+                    </a>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-sm" id="detModalBtnAnexos" style="display: inline-flex; align-items: center; gap: 6px;">
+                            <i class="ph ph-paperclip" aria-hidden="true"></i> Anexos e dados do card
+                        </button>
+                        <button type="button" class="btn btn-primario" id="detModalBtnGerarMinuta">
+                            <i class="ph ph-sparkle" aria-hidden="true"></i>
+                            Elaborar minuta deste edital
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module">
+        import { inicializarSeletorGlobal } from '../scripts/componentes/seletorGlobalStartup.js?v=20261218';
+        import { inicializarSidebarGlobal } from '../scripts/componentes/sidebarGlobal.js?v=20261218';
+        import { exibirModalAlerta, exibirModalConfirmacao } from '../scripts/componentes/modalGlobal.js?v=20261218';
+        import { baixarAnexo, excluirAnexo } from '../scripts/servicos/arquivosKanban.js?v=20261218';
+        import { usuarioTemPermissao, exigirStartupAtiva } from '../scripts/servicos/servicoAutenticacao.js?v=20261218';
+        import { respostaIndicaStartupInexistente, tratarStartupIndisponivel } from '../scripts/servicos/api.js?v=20261218';
+        import { inicializarTema } from '../scripts/componentes/tema.js?v=20261218';
+
+        inicializarTema();
+        await exigirStartupAtiva();
+
+
+        // Substitui os alert e confirm nativos pelo modal institucional
+        window.alert = (msg) => exibirModalAlerta({ titulo: 'Aviso', mensagem: msg, tipo: 'info' });
+
+        const ehDevNavegadorLocal = typeof window !== 'undefined' &&
+            window.location.protocol === 'http:' &&
+            (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') &&
+            (window.location.port !== '');
+
+        const URL_PADRAO = ehDevNavegadorLocal
+            ? 'http://127.0.0.1:8000/api'
+            : 'https://anjonexus.com.br/api';
+
+        const customApiSalva = localStorage.getItem('api_base_url_custom');
+        if (customApiSalva && customApiSalva.includes('intalenti.com.br')) {
+            localStorage.removeItem('api_base_url_custom');
+        }
+
+        const API_BASE = (customApiSalva && !customApiSalva.includes('intalenti.com.br'))
+            ? customApiSalva
+            : URL_PADRAO;
+        let currentBoard = null;
+        let todosCardsKanban = [];
+
+        function iniciarKanban() {
+            inicializarSidebarGlobal('kanban');
+            initModal();
+            aplicarPermissoesKanbanMinutas();
+            inicializarSeletorGlobal('container-seletor-global-kanban', {
+                onTrocarStartup: (id, nome) => {
+                    fetchBoard();
+                }
+            });
+            fetchBoard();
+        }
+
+        // O módulo usa await no topo; por isso o DOM pode já estar pronto aqui
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', iniciarKanban);
+        } else {
+            iniciarKanban();
+        }
+
+        function aplicarPermissoesKanbanMinutas() {
+            const podeKanban = usuarioTemPermissao('kanban.gerenciar');
+
+            const btnNovoTicket = document.getElementById('btnOpenModal');
+            if (btnNovoTicket) {
+                btnNovoTicket.style.display = podeKanban ? '' : 'none';
+            }
+        }
+
+        function initSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const toggleBtn = document.getElementById('toggleSidebar');
+            if (toggleBtn) toggleBtn.addEventListener('click', () => sidebar.classList.toggle('collapsed'));
+        }
+
+        window.fetchBoard = fetchBoard;
+        window.handleDeleteCard = handleDeleteCard;
+        async function fetchBoard() {
+            try {
+                const stAtiva = localStorage.getItem('startup_ativa_nome') || '';
+                const idAtivo = localStorage.getItem('startup_ativa_id');
+                const queryParam = idAtivo ? '?startup_id=' + encodeURIComponent(idAtivo) : stAtiva ? `?startup_name=${encodeURIComponent(stAtiva)}` : '';
+
+                const res = await fetch(`${API_BASE}/kanban${queryParam}`, {
+                    headers: {
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token_autenticacao') || ''}`
+                    }
+                });
+                if (!res.ok) {
+                    const corpoErro = await res.json().catch(() => ({}));
+                    if (respostaIndicaStartupInexistente(res.status, corpoErro)) {
+                        tratarStartupIndisponivel();
+                        return;
+                    }
+                    throw new Error(`HTTP ${res.status}: Erro ao carregar Kanban`);
+                }
+                const result = await res.json();
+                currentBoard = result.data;
+                renderBoard(currentBoard);
+                populateModalColumns(currentBoard.columns);
+            } catch (err) {
+                console.error('Erro detalhado Kanban:', err);
+                document.getElementById('kanbanBoard').textContent = 'Falha ao carregar o Kanban. ' + err.message;
+            }
+        }
+
+        function renderBoard(board) {
+            const container = document.getElementById('kanbanBoard');
+            container.innerHTML = '';
+            todosCardsKanban = [];
+
+            if (board.title) {
+                const boardTitleEl = document.getElementById('boardTitle');
+                if (boardTitleEl) {
+                    boardTitleEl.textContent = board.title;
+                }
+            }
+
+            board.columns.forEach(col => {
+                const colEl = document.createElement('div');
+                colEl.className = 'kanban-column';
+                colEl.dataset.colId = col.id;
+
+                const count = col.cards ? col.cards.length : 0;
+
+                colEl.innerHTML = `
+                    <div class="column-header">
+                        <h2 class="column-title"></h2>
+                        <span class="column-count"></span>
+                    </div>
+                    <div class="column-body"></div>
+                `;
+
+                const colBody = colEl.querySelector('.column-body');
+                colBody.dataset.colId = col.id;
+                colEl.querySelector('.column-title').textContent = col.title;
+                colEl.querySelector('.column-count').textContent = count;
+                if (col.cards && col.cards.length > 0) {
+                    col.cards.forEach(card => {
+                        todosCardsKanban.push(card);
+                        colBody.appendChild(createCardElement(card));
+                    });
+                }
+
+                initColumnDragEvents(colBody);
+                container.appendChild(colEl);
+            });
+        }
+
+        function createCardElement(card) {
+            const cardEl = document.createElement('div');
+            cardEl.className = 'kanban-card';
+            cardEl.draggable = true;
+            cardEl.dataset.cardId = card.id;
+            cardEl.dataset.position = card.position;
+
+            const edital = card.edital || {};
+            const meta = card.metadata || {};
+            const org = edital.fonte || meta.fonte || 'PROPOSTA';
+            const tagClass = getTagClass(org);
+
+            const budgetVal = edital.max_budget || meta.max_budget;
+            const budgetFormatted = budgetVal ? 'R$ ' + Number(budgetVal).toLocaleString('pt-BR') : 'Valor a definir';
+            const matchVal = edital.ai_match || meta.ai_match || 0;
+            const matchColorClass = getMatchColorClass(matchVal);
+
+            let currentColumnIndex = -1;
+            if (currentBoard && Array.isArray(currentBoard.columns)) {
+                currentColumnIndex = currentBoard.columns.findIndex(col => String(col.id) === String(card.column_id));
+            }
+            const canMoveLeft = currentColumnIndex > 0;
+            const canMoveRight = currentBoard && Array.isArray(currentBoard.columns) && currentColumnIndex !== -1 && currentColumnIndex < currentBoard.columns.length - 1;
+
+            const idCard = Number(card.id);
+            cardEl.tabIndex = 0;
+            cardEl.setAttribute('role', 'button');
+            cardEl.setAttribute('aria-label', `Abrir detalhes de ${card.title || 'card'}`);
+            cardEl.innerHTML = `
+                <div class="card-top">
+                    <div class="card-tags">
+                        <span class="tag"></span>
+                    </div>
+                    <button type="button" class="btn btn-fantasma btn-icone btn-card-del" aria-label="Excluir card" title="Excluir card">
+                        <i class="ph ph-trash" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <h3 class="card-title"></h3>
+                <p class="card-desc"></p>
+                <div class="card-footer">
+                    <span class="card-budget"></span>
+                    <span class="match-score"></span>
+                </div>
+                <div class="card-mobile-actions">
+                    <button type="button" class="btn btn-sm btn-card-move">
+                        <i class="ph ph-caret-left" aria-hidden="true"></i> Voltar etapa
+                    </button>
+                    <button type="button" class="btn btn-sm btn-card-move">
+                        Avançar <i class="ph ph-caret-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            `;
+            const tag = cardEl.querySelector('.tag');
+            tag.classList.add(tagClass);
+            tag.textContent = org;
+            cardEl.querySelector('.card-title').textContent = card.title;
+            const descricao = cardEl.querySelector('.card-desc');
+            descricao.textContent = card.description || '';
+            descricao.hidden = !card.description;
+            cardEl.querySelector('.card-budget').textContent = budgetFormatted;
+            const match = cardEl.querySelector('.match-score');
+            match.classList.add(matchColorClass);
+            match.textContent = Number(matchVal) + '% compatível';
+            if (!matchVal) match.remove();
+            cardEl.querySelector('.btn-card-del').onclick = event => handleDeleteCard(event, idCard);
+            const [voltar, avancar] = cardEl.querySelectorAll('.btn-card-move');
+            voltar.disabled = !canMoveLeft;
+            avancar.disabled = !canMoveRight;
+            voltar.onclick = event => handleMoverCardMobile(event, idCard, -1);
+            avancar.onclick = event => handleMoverCardMobile(event, idCard, 1);
+            cardEl.addEventListener('keydown', (evento) => {
+                if ((evento.key === 'Enter' || evento.key === ' ') && evento.target === cardEl) {
+                    evento.preventDefault();
+                    abrirModalDetalhesEdital(card);
+                }
+            });
+
+            initCardDragEvents(cardEl, card);
+
+            return cardEl;
+        }
+
+        function getTagClass(fonte) {
+            const f = (fonte || '').toUpperCase();
+            if (f.includes('FINEP')) return 'tag-finep';
+            if (f.includes('FAPESP')) return 'tag-fapesp';
+            if (f.includes('FAPESC')) return 'tag-fapesc';
+            if (f.includes('FAPEMIG')) return 'tag-fapemig';
+            return 'tag-manual';
+        }
+
+        function getMatchColorClass(val) {
+            if (val >= 80) return 'match-high';
+            if (val >= 50) return 'match-medium';
+            return 'match-low';
+        }
+
+        function initCardDragEvents(cardEl, cardObj) {
+            let wasDragged = false;
+
+            cardEl.addEventListener('dragstart', () => {
+                wasDragged = true;
+                cardEl.classList.add('dragging');
+            });
+
+            cardEl.addEventListener('dragend', () => {
+                cardEl.classList.remove('dragging');
+                updateCounters();
+                setTimeout(() => { wasDragged = false; }, 100);
+            });
+
+            cardEl.addEventListener('click', (e) => {
+                if (wasDragged) return;
+                if (e.target.closest('.btn-card-del')) return;
+                const cardId = parseInt(cardEl.dataset.cardId);
+                const targetCard = cardObj || todosCardsKanban.find(c => c.id === cardId);
+                if (targetCard) {
+                    abrirModalDetalhesEdital(targetCard);
+                }
+            });
+        }
+
+        function initColumnDragEvents(colBody) {
+            colBody.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                colBody.parentElement.classList.add('drag-over');
+
+                const afterElement = getDragAfterElement(colBody, e.clientY);
+                const dragging = document.querySelector('.dragging');
+                if (!dragging) return;
+
+                if (afterElement == null) {
+                    colBody.appendChild(dragging);
+                } else {
+                    colBody.insertBefore(dragging, afterElement);
+                }
+            });
+
+            colBody.addEventListener('dragleave', () => {
+                colBody.parentElement.classList.remove('drag-over');
+            });
+
+            colBody.addEventListener('drop', async () => {
+                colBody.parentElement.classList.remove('drag-over');
+                const dragging = document.querySelector('.dragging');
+                if (!dragging) return;
+
+                const cardId = dragging.dataset.cardId;
+                const targetColId = colBody.dataset.colId;
+
+                // Calcula posições vizinhas para fractional indexing
+                const prevCard = dragging.previousElementSibling;
+                const nextCard = dragging.nextElementSibling;
+
+                const prevPos = prevCard ? parseFloat(prevCard.dataset.position) : null;
+                const nextPos = nextCard ? parseFloat(nextCard.dataset.position) : null;
+
+                try {
+                    const res = await fetch(`${API_BASE}/kanban/cards/${cardId}/mover`, {
+                        method: 'PATCH',
+                        headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token_autenticacao') || ''), 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            target_column_id: targetColId,
+                            prev_position: prevPos,
+                            next_position: nextPos
+                        })
+                    });
+
+                    if (res.ok) {
+                        const json = await res.json();
+                        dragging.dataset.position = json.data.position;
+                    } else {
+                        console.error('Falha ao mover card no backend');
+                        fetchBoard(); // Reverte
+                    }
+                } catch (e) {
+                    console.error(e);
+                    fetchBoard();
+                }
+
+                updateCounters();
+            });
+        }
+
+        function getDragAfterElement(container, y) {
+            const elements = [...container.querySelectorAll('.kanban-card:not(.dragging)')];
+            return elements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        function updateCounters() {
+            document.querySelectorAll('.kanban-column').forEach(col => {
+                const countBadge = col.querySelector('.column-count');
+                const num = col.querySelectorAll('.kanban-card').length;
+                if (countBadge) countBadge.textContent = num;
+            });
+        }
+
+
+        async function handleMoverCardMobile(event, cardId, direction) {
+            if (event) event.stopPropagation();
+
+            const card = todosCardsKanban.find(c => String(c.id) === String(cardId));
+            if (!card || !currentBoard || !Array.isArray(currentBoard.columns)) return;
+
+            const currentIndex = currentBoard.columns.findIndex(col => String(col.id) === String(card.column_id));
+            if (currentIndex === -1) return;
+
+            const targetIndex = currentIndex + direction;
+            if (targetIndex < 0 || targetIndex >= currentBoard.columns.length) return;
+
+            const targetCol = currentBoard.columns[targetIndex];
+
+            try {
+                const res = await fetch(`${API_BASE}/kanban/cards/${cardId}/mover`, {
+                    method: 'PATCH',
+                    headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token_autenticacao') || ''), 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        target_column_id: targetCol.id,
+                        prev_position: null,
+                        next_position: null
+                    })
+                });
+
+                if (res.ok) {
+                    await fetchBoard();
+                } else {
+                    console.error('Falha ao mover card no backend');
+                }
+            } catch (err) {
+                console.error('Erro de rede ao mover card', err);
+            }
+        }
+        window.handleMoverCardMobile = handleMoverCardMobile;
+
+        async function handleDeleteCard(event, cardId) {
+            event.stopPropagation();
+            if (!confirm('Deseja realmente remover este card do Kanban?')) return;
+
+            try {
+                const res = await fetch(`${API_BASE}/kanban/cards/${cardId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token_autenticacao') || ''), 'Accept': 'application/json' }
+                });
+
+                if (res.ok) {
+                    const cardEl = document.querySelector(`[data-card-id="${cardId}"]`);
+                    if (cardEl) cardEl.remove();
+                    updateCounters();
+                } else {
+                    alert('Erro ao excluir card.');
+                }
+            } catch (e) {
+                alert('Erro de comunicação.');
+            }
+        }
+
+        /* MODAL */
+        function initModal() {
+            const modal = document.getElementById('modalOverlay');
+            const openBtn = document.getElementById('btnOpenModal');
+            const cancelBtn = document.getElementById('btnCancelModal');
+            const saveBtn = document.getElementById('btnSaveCard');
+
+            openBtn.addEventListener('click', () => {
+                const campo = document.getElementById('inputStartup');
+                campo.value = localStorage.getItem('startup_ativa_nome') || '';
+                campo.readOnly = Boolean(localStorage.getItem('startup_ativa_id'));
+                modal.classList.add('active');
+            });
+            cancelBtn.addEventListener('click', () => modal.classList.remove('active'));
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('active');
+            });
+
+            saveBtn.addEventListener('click', async () => {
+                const title = document.getElementById('inputCardTitle').value.trim();
+                const startup = document.getElementById('inputStartup').value.trim();
+                const colId = document.getElementById('selectColumn').value;
+                const desc = document.getElementById('inputCardDesc').value.trim();
+
+                if (!title) {
+                    alert('Por favor, informe o título do ticket.');
+                    return;
+                }
+
+                saveBtn.disabled = true;
+                saveBtn.textContent = 'Salvando...';
+
+                try {
+                    const res = await fetch(`${API_BASE}/kanban/cards`, {
+                        method: 'POST',
+                        headers: { 'Authorization': 'Bearer ' + (localStorage.getItem('token_autenticacao') || ''), 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            title: title,
+                            startup_id: localStorage.getItem('startup_ativa_id') || null,
+                            startup_name: startup,
+                            column_id: colId,
+                            description: desc
+                        })
+                    });
+
+                    if (res.ok) {
+                        modal.classList.remove('active');
+                        document.getElementById('inputCardTitle').value = '';
+                        document.getElementById('inputCardDesc').value = '';
+                        fetchBoard();
+                    } else {
+                        alert('Falha ao criar card no servidor.');
+                    }
+                } catch (e) {
+                    alert('Erro de comunicação com a API.');
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.textContent = 'Criar Card';
+                }
+            });
+        }
+
+        function populateModalColumns(columns) {
+            const select = document.getElementById('selectColumn');
+            select.innerHTML = '';
+            columns.forEach(col => {
+                const opt = document.createElement('option');
+                opt.value = col.id;
+                opt.textContent = col.title;
+                select.appendChild(opt);
+            });
+        }
+
+        // =========================================================================
+        const modalDadosCard = document.getElementById('modalDadosCard');
+        let cardAbertoId = null;
+        document.getElementById('fecharDadosCard').onclick = () => modalDadosCard.close();
+        document.getElementById('btnSalvarDadosCard').onclick = handleSalvarDadosCard;
+        document.getElementById('inputUploadArquivoCard').onchange = handleUploadArquivoCard;
+        modalDadosCard.addEventListener('close', () => { cardAbertoId = null; });
+
+        function abrirDadosCard(card) {
+            cardAbertoId = card.id;
+            document.getElementById('tituloEditalCard').textContent = card.edital?.title || card.title;
+            carregarDadosCardSelecionado();
+            modalDadosCard.showModal();
+        }
+
+        // Listeners e controle do Modal de Detalhes do Edital
+        const modalEditalDetalhesOverlay = document.getElementById('modalEditalDetalhesOverlay');
+        const btnCloseEditalDetalhesModal = document.getElementById('btnCloseEditalDetalhesModal');
+
+        if (btnCloseEditalDetalhesModal) {
+            btnCloseEditalDetalhesModal.addEventListener('click', () => {
+                modalEditalDetalhesOverlay.classList.remove('active');
+            });
+        }
+
+        if (modalEditalDetalhesOverlay) {
+            modalEditalDetalhesOverlay.addEventListener('click', (e) => {
+                if (e.target === modalEditalDetalhesOverlay) modalEditalDetalhesOverlay.classList.remove('active');
+            });
+        }
+
+        function abrirModalDetalhesEdital(card) {
+            try {
+                if (!card) return;
+                const meta = card.metadata || {};
+                const edital = card.edital || meta.edital || meta || {};
+                const org = edital.fonte || meta.fonte || edital.org || 'EDITAL';
+                const titulo = edital.title || meta.title || card.title || 'Edital de Inovação';
+                
+                let orcamento = 'Conforme Edital';
+                const budgetVal = edital.max_budget || meta.max_budget;
+                if (budgetVal && !isNaN(Number(budgetVal))) {
+                    orcamento = 'R$ ' + Number(budgetVal).toLocaleString('pt-BR');
+                } else if (budgetVal) {
+                    orcamento = String(budgetVal);
+                }
+
+                let prazo = 'Fluxo Contínuo / A Definir';
+                const deadlineVal = edital.deadline || meta.deadline;
+                if (deadlineVal) {
+                    try {
+                        const d = new Date(deadlineVal);
+                        if (!isNaN(d.getTime())) prazo = d.toLocaleDateString('pt-BR');
+                    } catch (_) {}
+                }
+
+                const publico = edital.publico || meta.publico || 'Startups, Micro e Pequenas Empresas';
+                const trlNicho = `${edital.ai_trl || meta.ai_trl || 'Geral'} | ${edital.ai_nicho || meta.ai_nicho || edital.nicho || 'Inovação'}`;
+                
+                // Prioriza o objetivo limpo e formatado da chamada pública em vez de despejo de HTML/CSS de página
+                let objetivo = edital.objetivo || meta.objetivo || card.description;
+                if (!objetivo || objetivo.trim().length === 0 || objetivo.includes('{"imports":') || objetivo.includes('--tw-')) {
+                    if (edital.conteudo_completo && !edital.conteudo_completo.includes('{"imports":')) {
+                        objetivo = edital.conteudo_completo;
+                    } else {
+                        objetivo = 'Diretrizes em conformidade com o regulamento oficial do edital.';
+                    }
+                }
+                const link = edital.source_url || meta.source_url || edital.url || meta.url || '#';
+
+                const elOrg = document.getElementById('detModalOrgTag');
+                if (elOrg) {
+                    elOrg.textContent = org;
+                    elOrg.className = `tag ${getTagClass(org)}`;
+                }
+                const elTitle = document.getElementById('detModalTitle');
+                if (elTitle) elTitle.textContent = titulo;
+                const elBudget = document.getElementById('detModalBudget');
+                if (elBudget) elBudget.textContent = orcamento;
+                const elDeadline = document.getElementById('detModalDeadline');
+                if (elDeadline) elDeadline.textContent = prazo;
+                const elTarget = document.getElementById('detModalTarget');
+                if (elTarget) elTarget.textContent = publico;
+                const elNicho = document.getElementById('detModalNicho');
+                if (elNicho) elNicho.textContent = trlNicho;
+                const elObj = document.getElementById('detModalObjetivo');
+                if (elObj) elObj.textContent = objetivo;
+
+                const linkEl = document.getElementById('detModalLinkOficial');
+                if (linkEl) {
+                    if (/^https?:\/\//i.test(link)) {
+                        linkEl.href = link;
+                        linkEl.style.display = 'inline-flex';
+                    } else {
+                        linkEl.style.display = 'none';
+                    }
+                }
+
+                // Documentos exigidos
+                const docsList = document.getElementById('detModalDocsList');
+                const docsSec = document.getElementById('detModalDocsSection');
+                const rawDocs = edital.documentos_exigidos || meta.documentos_exigidos || edital.documentos || meta.documentos || [];
+                const docs = Array.isArray(rawDocs) ? rawDocs : [];
+                
+                if (docsSec && docsList) {
+                    if (docs.length > 0) {
+                        docsSec.style.display = 'block';
+                        docsList.innerHTML = '';
+                        docs.forEach(d => {
+                            const docItem = document.createElement('div');
+                            docItem.className = 'modal-doc-item';
+                            docItem.style.cssText = 'display: flex; align-items: center; justify-content: space-between; background: var(--bg-surface-hover); border: 1px solid var(--border-subtle); padding: 9px 14px; border-radius: 8px; font-size: 0.88rem; color: var(--text-main); font-weight: 500;';
+
+                            const tituloDoc = typeof d === 'string' ? d : (d.titulo || d.nome || d.title || d.texto || 'Documento Exigido');
+                            const linkDoc = typeof d === 'object' && d.link && d.link !== '#' ? d.link : null;
+
+                            const nome = document.createElement('span');
+                            nome.textContent = tituloDoc;
+                            docItem.append(nome);
+                            if (/^https?:\/\//i.test(linkDoc)) {
+                                const abrir = document.createElement('a');
+                                abrir.className = 'btn btn-fantasma';
+                                abrir.textContent = 'Abrir';
+                                abrir.href = linkDoc;
+                                abrir.target = '_blank';
+                                abrir.rel = 'noopener noreferrer';
+                                docItem.append(abrir);
+                            }
+                            docsList.appendChild(docItem);
+                        });
+                    } else {
+                        docsSec.style.display = 'none';
+                    }
+                }
+
+                const elaborar = document.getElementById('detModalBtnGerarMinuta');
+                const editalId = edital.id || card.edital_id || meta.edital_id;
+                elaborar.disabled = !editalId;
+                elaborar.title = editalId ? '' : 'Este card foi criado sem edital vinculado. A minuta é gerada a partir dos dados do edital.';
+                elaborar.onclick = () => { window.location.href = 'minutas.html?edital=' + encodeURIComponent(editalId); };
+                document.getElementById('detModalBtnAnexos').onclick = () => {
+                    modalEditalDetalhesOverlay.classList.remove('active');
+                    abrirDadosCard(card);
+                };
+                modalEditalDetalhesOverlay.classList.add('active');
+            } catch (err) {
+                console.error('Erro ao abrir detalhes do edital:', err);
+                if (card) abrirDadosCard(card);
+            }
+        }
+
+        const LIMITE_ARQUIVO_BYTES = 50 * 1024 * 1024;
+        const EXTENSOES_DOCUMENTACAO_PERMITIDAS = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'png', 'jpg', 'jpeg'];
+
+        function exibirAlertaLimiteUpload(mensagem) {
+            const alerta = document.getElementById('alertaLimiteUploadCard');
+            if (!alerta) return;
+            const campo = document.getElementById('inputUploadArquivoCard');
+            campo.setAttribute('aria-invalid', String(Boolean(mensagem)));
+            if (mensagem) campo.focus();
+            if (!mensagem) {
+                alerta.textContent = '';
+                alerta.classList.remove('active');
+                return;
+            }
+            alerta.textContent = mensagem;
+            alerta.classList.add('active');
+        }
+
+        function atualizarBarraLimiteAnexos(anexos = []) {
+            const textoUso = document.getElementById('textoUsoAnexosCard');
+            const bytes = anexos.reduce((soma, anexo) => soma + anexo.tamanho_bytes, 0);
+            textoUso.textContent = (bytes / 1048576).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' MB';
+        }
+
+        function carregarDadosCardSelecionado() {
+            exibirAlertaLimiteUpload('');
+            const cardId = cardAbertoId;
+            const card = todosCardsKanban.find(c => c.id === cardId);
+            if (!card) return;
+
+            const meta = card.metadata || {};
+            const inputValor = document.getElementById('inputValorProjetoCard');
+            const txtNotas = document.getElementById('txtNotasInternasCard');
+
+            if (inputValor) inputValor.value = meta.valor_estimado || '';
+            if (txtNotas) txtNotas.value = meta.notas_internas || '';
+
+            renderizarListaAnexos(card.anexos || []);
+        }
+
+        function renderizarListaAnexos(anexos) {
+            atualizarBarraLimiteAnexos(anexos || []);
+            const container = document.getElementById('listaAnexosCard');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (!anexos || anexos.length === 0) {
+                const vazio = document.createElement('p');
+                vazio.className = 'texto-apoio anexos-vazio';
+                vazio.textContent = 'Nenhum arquivo anexado a este card ainda.';
+                container.replaceChildren(vazio);
+                return;
+            }
+
+            anexos.forEach(arq => {
+                const item = document.createElement('div');
+                item.className = 'anexo-item-card';
+
+                const nome = document.createElement('span');
+                nome.textContent = arq.nome_arquivo + ' · ' + (arq.tamanho_bytes / 1048576).toLocaleString('pt-BR', {maximumFractionDigits: 2}) + ' MB';
+                const baixar = document.createElement('button');
+                baixar.className = 'btn btn-fantasma';
+                baixar.textContent = 'Baixar';
+                baixar.onclick = () => baixarAnexo(arq.id, arq.nome_arquivo).catch(erro => exibirAlertaLimiteUpload(erro.message));
+                item.append(nome, baixar);
+                if (usuarioTemPermissao('kanban.gerenciar')) {
+                    const excluir = document.createElement('button');
+                    excluir.className = 'btn btn-perigo';
+                    excluir.textContent = 'Excluir';
+                    excluir.onclick = async () => {
+                        const confirmou = await exibirModalConfirmacao({
+                            titulo: 'Excluir anexo?',
+                            mensagem: 'O arquivo "' + arq.nome_arquivo + '" será excluído permanentemente.',
+                            textoConfirmar: 'Excluir',
+                            icone: 'ph-trash'
+                        });
+                        if (!confirmou) return;
+                        try {
+                            await excluirAnexo(arq.id);
+                            await fetchBoard();
+                            carregarDadosCardSelecionado();
+                        } catch (erro) {
+                            exibirAlertaLimiteUpload(erro.message);
+                        }
+                    };
+                    item.append(excluir);
+                }
+                container.appendChild(item);
+            });
+        }
+
+        async function handleSalvarDadosCard() {
+            if (!cardAbertoId) return;
+
+            const cardId = cardAbertoId;
+            const valor = document.getElementById('inputValorProjetoCard')?.value.trim();
+            const notas = document.getElementById('txtNotasInternasCard')?.value.trim();
+
+            const btn = document.getElementById('btnSalvarDadosCard');
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'Salvando...';
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/kanban/cards/${cardId}/dados-anexos`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token_autenticacao') || ''}`
+                    },
+                    body: JSON.stringify({
+                        metadata: {
+                            valor_estimado: valor,
+                            notas_internas: notas
+                        }
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok && data.status === 'sucesso') {
+                    // Atualiza cache local
+                    const card = todosCardsKanban.find(c => c.id === parseInt(cardId));
+                    if (card) {
+                        card.metadata = card.metadata || {};
+                        card.metadata.valor_estimado = valor;
+                        card.metadata.notas_internas = notas;
+                    }
+                    alert('Dados do card salvos com sucesso!');
+                    fetchBoard();
+                } else {
+                    alert('Erro ao salvar informações do card: ' + (data.message || 'Falha na requisição.'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Erro de comunicação ao salvar dados do card.');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'Salvar dados do card';
+                }
+            }
+        }
+
+        async function handleUploadArquivoCard(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            exibirAlertaLimiteUpload('');
+
+            if (!cardAbertoId) return;
+
+            const extensao = (file.name.split('.').pop() || '').toLowerCase();
+            if (!EXTENSOES_DOCUMENTACAO_PERMITIDAS.includes(extensao)) {
+                exibirAlertaLimiteUpload(`Formato ".${extensao}" não permitido. Envie PDF, DOC/DOCX, XLS/XLSX, CSV, TXT, PNG ou JPG.`);
+                event.target.value = '';
+                return;
+            }
+
+            if (file.size > LIMITE_ARQUIVO_BYTES) {
+                const tamanhoMb = (file.size / (1024 * 1024)).toFixed(2).replace('.', ',');
+                exibirAlertaLimiteUpload(`O arquivo "${file.name}" (${tamanhoMb} MB) excede o limite máximo de 50 MB por anexo. Consulte Minha Assinatura para acompanhar o consumo.`);
+                event.target.value = '';
+                return;
+            }
+
+            const cardId = cardAbertoId;
+            const formData = new FormData();
+            formData.append('arquivo', file);
+
+            const container = document.getElementById('listaAnexosCard');
+            event.target.disabled = true;
+            if (container) {
+                const aviso = document.createElement('p');
+                aviso.id = 'uploadingNotice';
+                aviso.className = 'texto-apoio';
+                aviso.setAttribute('role', 'status');
+                aviso.textContent = 'Enviando arquivo…';
+                container.prepend(aviso);
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/kanban/cards/${cardId}/dados-anexos`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token_autenticacao') || ''}`
+                    },
+                    body: formData
+                });
+
+                const data = await res.json();
+                if (res.ok && data.status === 'sucesso') {
+                    // Atualiza cache local do card
+                    const card = todosCardsKanban.find(c => c.id === parseInt(cardId));
+                    const cardAtualizado = data.card || data.data;
+                    if (card && cardAtualizado) {
+                        card.metadata = cardAtualizado.metadata;
+                        card.anexos = cardAtualizado.anexos;
+                        if (cardAbertoId === card.id) renderizarListaAnexos(card.anexos);
+                    }
+                    exibirAlertaLimiteUpload('');
+                    alert(`Arquivo "${file.name}" anexado com sucesso!`);
+                    fetchBoard();
+                } else {
+                    const msgErro = data.message || 'Erro desconhecido';
+                    const orientacao = ['LIMITE_ARMAZENAMENTO_ATINGIDO', 'LIMITE_TAMANHO_ARQUIVO_EXCEDIDO'].includes(data.codigo_erro)
+                        ? ' Consulte Minha Assinatura ou libere espaço em Minhas Startups → Arquivos anexados.' : '';
+                    exibirAlertaLimiteUpload(msgErro + orientacao);
+                }
+            } catch (err) {
+                console.error(err);
+                exibirAlertaLimiteUpload('Erro de comunicação durante o upload do arquivo.');
+            } finally {
+                event.target.disabled = false;
+                const notice = document.getElementById('uploadingNotice');
+                if (notice) notice.remove();
+                event.target.value = '';
+            }
+        }
+
+    </script>
+
+
+</body>
+
+</html>

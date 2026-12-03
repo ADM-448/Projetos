@@ -1,0 +1,24 @@
+# Arquivos de exemplo necessários para configurar Docker e Produção
+!.env.docker.example
+!back/.env.production.example
+
+# Ícones locais do front-end (Phosphor Icons - não é vendor do Composer)
+!front/vendor/
+!front/vendor/**
+
+# Builds Mobile / Android / APKs
+*.apk
+*.aab
+.gradle/
+**/android/.gradle/
+**/android/app/build/
+**/android/build/
+
+# Arquivos locais, dumps, caches e resultados de testes
+.env
+.env.docker
+env_Server
+env_servidor
+.phpunit.result.cache
+test-results/
+playwright-report/

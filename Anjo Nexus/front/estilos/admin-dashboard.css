@@ -1,0 +1,194 @@
+/* ==========================================================================
+   AnjoNexus — Painel de governança (Administrador Global)
+   Requer: tokens.css, base.css, componentes.css, layout.css, paginas-internas.css
+   ========================================================================== */
+
+.admin-pagina {
+    max-width: 1320px;
+}
+
+.admin-usuario {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+}
+
+#feedbackAdmin {
+    margin-bottom: var(--esp-5);
+}
+
+.admin-kpis {
+    margin-bottom: var(--esp-10);
+}
+
+.admin-kpis .metrica-valor {
+    font-size: var(--texto-2xl);
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-sync {
+    display: flex;
+    gap: var(--esp-2);
+    flex-wrap: wrap;
+}
+
+.admin-chips {
+    gap: var(--esp-2);
+}
+
+.admin-radares {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: var(--esp-4);
+}
+
+.admin-radares > .alerta,
+.admin-radares > .texto-apoio {
+    grid-column: 1 / -1;
+}
+
+.admin-radar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-3);
+    padding: var(--esp-5);
+}
+
+.admin-radar-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.admin-radar-titulo {
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-extra);
+}
+
+.admin-radar-metricas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-3);
+    margin: 0;
+}
+
+.admin-radar-metricas > div {
+    padding: var(--esp-3);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie-2);
+}
+
+.admin-radar-metricas dt {
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+}
+
+.admin-radar-metricas dd {
+    margin: 0;
+    font-size: var(--texto-xl);
+    font-weight: var(--peso-forte);
+}
+
+.admin-radar-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+    margin-top: auto;
+    padding-top: var(--esp-3);
+    border-top: 1px solid var(--cor-borda);
+}
+
+.admin-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--esp-2);
+}
+
+.admin-busca {
+    flex: 1 1 18rem;
+}
+
+.admin-busca .entrada {
+    width: 100%;
+}
+
+.admin-celula-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--esp-2);
+}
+
+.admin-celula-titulo {
+    max-width: 28rem;
+    font-weight: var(--peso-semi);
+}
+
+.admin-celula-mensagem {
+    padding: var(--esp-6);
+    color: var(--cor-texto-2);
+    text-align: center;
+}
+
+.admin-erro {
+    color: var(--cor-erro);
+}
+
+.admin-modal-form {
+    display: contents;
+}
+
+.admin-modal-radar {
+    width: min(960px, calc(100vw - 2 * var(--esp-6)));
+}
+
+.admin-tecnico {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-3);
+    margin: 0;
+}
+
+.admin-tecnico > div {
+    padding: var(--esp-3) var(--esp-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+}
+
+.admin-tecnico dt {
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+}
+
+.admin-tecnico dd {
+    margin: 0;
+    color: var(--cor-texto);
+    overflow-wrap: anywhere;
+}
+
+.admin-log {
+    max-height: 16rem;
+    padding: var(--esp-4);
+    overflow: auto;
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie-3);
+    color: var(--cor-texto);
+    font-family: var(--fonte-mono);
+    font-size: var(--texto-sm);
+    white-space: pre-wrap;
+}
+
+@media (max-width: 900px) {
+    .admin-usuario {
+        display: none;
+    }
+
+    .admin-tecnico {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

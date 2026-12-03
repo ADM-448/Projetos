@@ -1,0 +1,69 @@
+/* ==========================================================================
+   AnjoNexus — Nova Startup (página sem barra lateral, usada no 1º acesso)
+   Requer: tokens.css, base.css, componentes.css, paginas-internas.css
+   ========================================================================== */
+
+body {
+    min-height: 100vh;
+    background: var(--cor-fundo);
+}
+
+.pagina-estreita-larga {
+    max-width: 960px;
+}
+
+.cadastro-grade-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cadastro-campo-duplo {
+    grid-column: span 2;
+}
+
+.cadastro-cnpj-linha {
+    display: flex;
+    gap: var(--esp-3);
+}
+
+.cadastro-cnpj-linha .entrada {
+    flex: 1;
+    min-width: 0;
+}
+
+.cadastro-uf {
+    text-transform: uppercase;
+}
+
+.cadastro-pitch {
+    min-height: 9rem;
+    resize: vertical;
+}
+
+#aviso-status-cnpj {
+    margin-top: var(--esp-2);
+}
+
+.cadastro-acoes {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: var(--esp-4) 0;
+    border-top: 1px solid var(--cor-borda);
+    background: var(--cor-fundo);
+}
+
+@media (max-width: 900px) {
+    .cadastro-grade-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cadastro-campo-duplo {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .cadastro-cnpj-linha {
+        flex-direction: column;
+    }
+}

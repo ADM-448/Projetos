@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Realizar Login — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/autenticacao.css?v=20261218">
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o formulário</a>
+
+    <div class="autenticacao">
+        <!-- 1 - Painel Institucional com Logo Oficial -->
+        <aside class="autenticacao-painel-marca" aria-label="Apresentação institucional">
+            <div class="autenticacao-marca-topo">
+                <a class="logo logo-lg" href="../index.html">
+                    <img class="logo-claro" src="../imagens/logo-marca.png" alt="" width="97" height="56">
+                    <img class="logo-escuro" src="../imagens/logo-marca-escuro.png" alt="" width="97" height="56">
+                    <span>Anjo Nexus</span>
+                </a>
+            </div>
+
+            <div class="autenticacao-marca-corpo">
+                <h1 class="autenticacao-marca-titulo">Plataforma técnica para captação de recursos e subvenção</h1>
+                <p class="autenticacao-marca-texto">
+                    Conectamos consultorias e empresas inovadoras aos editais de fomento público
+                    das principais agências brasileiras, com pipeline estruturado e geração técnica de propostas.
+                </p>
+
+                <div class="autenticacao-destaques">
+                    <div class="autenticacao-destaque">
+                        <span class="autenticacao-destaque-titulo">
+                            <i class="ph ph-crosshair" aria-hidden="true"></i>
+                            Mapeamento Contínuo
+                        </span>
+                        <span class="autenticacao-destaque-texto">
+                            Rastreamento de editais de várias entidades do Brasil: FINEP, FAPESC, FAPESP, etc.
+                        </span>
+                    </div>
+                    <div class="autenticacao-destaque">
+                        <span class="autenticacao-destaque-titulo">
+                            <i class="ph ph-sparkle" aria-hidden="true"></i>
+                            Ferramentas de apoio
+                        </span>
+                        <span class="autenticacao-destaque-texto">
+                            Criação de colaboradores, geração de minutas padronizada via IA, visualização para clientes, etc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="autenticacao-marca-rodape">
+                Anjo Nexus &copy; 2026. Todos os direitos reservados.
+            </footer>
+        </aside>
+
+        <!-- Painel de Login -->
+        <main id="conteudo-principal" class="autenticacao-painel-form">
+            <div class="autenticacao-topo-acoes">
+                <button id="btnAlternarTema" type="button" class="btn btn-fantasma btn-icone" data-acao="alternar-tema" aria-label="Alternar tema">
+                    <i class="ph ph-moon" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="autenticacao-caixa">
+                <div class="autenticacao-cabecalho">
+                    <h2 class="autenticacao-titulo">Realizar Login</h2>
+                </div>
+
+                <!-- 2 - Mensagem que SOMENTE aparece quando a senha ou usuário estão incorretos -->
+                <div id="mensagem-erro" class="alerta alerta-erro" role="alert" aria-live="polite" hidden></div>
+
+                <form id="formulario-login" class="autenticacao-form" novalidate>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-email">
+                            Digite seu email ou usuário: <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                            class="entrada"
+                            type="text"
+                            id="campo-email"
+                            name="email"
+                            autocomplete="username"
+                            spellcheck="false"
+                            aria-describedby="erro-login-email"
+                            placeholder="usuario@email.com ou usuario…"
+                            required
+                        >
+                        <p class="campo-erro" id="erro-login-email"></p>
+                    </div>
+
+                    <div class="campo">
+                        <div class="campo-rotulo-linha">
+                            <label class="campo-rotulo" for="campo-senha">
+                                Digite sua Senha: <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                            </label>
+                            <!-- 5 - Link para esqueci-senha.html -->
+                            <a href="esqueci-senha.html" class="link-acao">Esqueceu a senha?</a>
+                        </div>
+                        <div class="entrada-grupo">
+                            <input
+                                class="entrada"
+                                type="password"
+                                id="campo-senha"
+                                name="password"
+                                autocomplete="current-password"
+                                aria-describedby="erro-login-senha"
+                                placeholder="Digite sua senha…"
+                                required
+                            >
+                            <!-- 3 - Botão para mostrar ou esconder a senha digitada -->
+                            <button
+                                type="button"
+                                id="botao-mostrar-senha"
+                                class="btn btn-fantasma btn-icone entrada-acao"
+                                aria-controls="campo-senha"
+                                aria-pressed="false"
+                                aria-label="Mostrar senha"
+                            >
+                                <i class="ph ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="campo-erro" id="erro-login-senha"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-lg btn-bloco" id="botao-confirmar">
+                        Acessar Sistema
+                    </button>
+                </form>
+
+                <!-- 6 - Link para cadastro.html -->
+                <div class="autenticacao-links">
+                    <p>Ainda não possui uma conta? <a href="cadastro.html">Cadastrar agora</a></p>
+                </div>
+
+                <!-- 4 - Card que leva a página baixar-app.html -->
+                <div class="banner-app-android">
+                    <div class="banner-app-texto">
+                        <span class="banner-app-titulo">
+                            <i class="ph ph-device-mobile" aria-hidden="true"></i>
+                            App mobile Android
+                        </span>
+                        <span class="banner-app-desc">Baixe o app para acompanhar as novidades pelo celular!</span>
+                    </div>
+                    <a href="baixar-app.html" class="btn btn-sm">Baixar APK</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../scripts/paginas/login.js?v=20261202"></script>
+</body>
+
+</html>

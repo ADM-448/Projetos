@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Equipe — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/layout.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/paginas-internas.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/equipe.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/mobile-adaptive.css?v=20261218">
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
+
+    <div class="app-shell">
+        <aside class="sidebar collapsed" id="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="top-navbar">
+                <div class="header-left-slot">
+                    <button id="btnMobileMenu" class="btn-abrir-menu-mobile" type="button" aria-label="Abrir menu de navegação">
+                        <i class="ph ph-list" aria-hidden="true"></i>
+                    </button>
+                    <div class="page-brand-context">
+                        <span class="brand-symbol-mini" aria-hidden="true">
+                            <i class="ph ph-users-three" aria-hidden="true"></i>
+                        </span>
+                        <span class="page-brand-title">Equipe</span>
+                    </div>
+                    <button id="btnAlternarTema" class="btn btn-fantasma btn-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+                        <i class="ph ph-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div id="container-seletor-global"></div>
+            </header>
+
+            <main id="conteudo-principal" class="pagina">
+                <div class="pagina-cabecalho">
+                    <div class="pagina-titulo-linha">
+                        <h1 class="pagina-titulo">Equipe</h1>
+                        <button type="button" class="btn btn-primario" id="btnAbrirModalConvidar">
+                            <i class="ph ph-user-plus" aria-hidden="true"></i>
+                            <span>Convidar usuário</span>
+                        </button>
+                    </div>
+                    <p class="pagina-descricao">
+                        Quem tem acesso à sua conta, o que cada pessoa pode fazer e os convites pendentes.
+                    </p>
+                </div>
+
+                <section id="cardCotaEquipe" class="cartao equipe-cota" aria-labelledby="tituloCotaEquipe" hidden>
+                    <div class="linha-entre">
+                        <div>
+                            <h2 class="cartao-titulo" id="tituloCotaEquipe">Vagas do plano <span id="cotaPlanoNome">—</span></h2>
+                            <p class="texto-apoio">Contam o titular, os usuários ativos e os convites pendentes.</p>
+                        </div>
+                        <span class="selo numerico" id="cotaEquipeContador">0 / 0</span>
+                    </div>
+                    <div class="barra-progresso-trilho" role="presentation">
+                        <div class="barra-progresso-preenchimento" id="cotaBarraProgresso"></div>
+                    </div>
+                    <p class="texto-apoio equipe-cota-metricas">
+                        <span id="cotaMetricaAtivos">0 ativos</span>
+                        <span aria-hidden="true">·</span>
+                        <span id="cotaMetricaPendentes">0 pendentes</span>
+                        <span aria-hidden="true">·</span>
+                        <span id="cotaMetricaInativos">0 inativos</span>
+                    </p>
+                </section>
+
+                <div id="bannerLimiteEquipe" class="alerta alerta-aviso equipe-banner-limite" role="alert" hidden>
+                    <i class="ph-fill ph-warning" aria-hidden="true"></i>
+                    <div class="pilha-sm">
+                        <p><strong id="bannerLimiteTitulo">Limite de usuários atingido</strong></p>
+                        <p id="bannerLimiteDescricao"></p>
+                        <a href="assinatura.html" class="btn btn-sm" id="btnUpgradePlanoEquipe" hidden>
+                            <i class="ph ph-arrow-circle-up" aria-hidden="true"></i>
+                            <span>Ver planos e fazer upgrade</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div id="alertaFeedbackEquipe" class="alerta" role="status" hidden></div>
+
+                <section aria-label="Membros da equipe">
+                    <div id="containerListaMembros" class="equipe-lista" aria-live="polite"></div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Convite gerado/reenviado: exibição única do código -->
+    <dialog class="modal" id="modalCredenciaisConvite" aria-labelledby="tituloModalCredenciaisConvite">
+        <div class="modal-cabecalho">
+            <div>
+                <h2 class="modal-titulo" id="tituloModalCredenciaisConvite">Convite gerado</h2>
+                <p class="texto-apoio">Este código só aparece aqui. Envie por outro canal (ex.: WhatsApp).</p>
+            </div>
+            <button type="button" class="btn btn-fantasma btn-icone" id="btnFecharModalCredenciaisConvite" aria-label="Fechar">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="modal-corpo pilha">
+            <p>O link de ativação foi enviado para o e-mail de <strong id="nomeConvidadoCredenciais">usuário</strong>. O código de 6 dígitos nunca vai no e-mail, por segurança.</p>
+            <div class="pin-destaque-caixa">
+                <span class="selo selo-sucesso">Código de ativação (6 dígitos)</span>
+                <div class="pin-destaque-codigo" id="valorCodigoPinConvite">000000</div>
+                <button type="button" class="btn btn-primario" id="btnCopiarCodigoPin">
+                    <i class="ph ph-copy" aria-hidden="true"></i>
+                    <span>Copiar código</span>
+                </button>
+            </div>
+            <div class="campo">
+                <label class="campo-rotulo" for="inputLinkConviteGerado">Link de ativação (válido por 48h)</label>
+                <div class="entrada-grupo">
+                    <input type="text" id="inputLinkConviteGerado" class="entrada" readonly>
+                    <button type="button" class="btn btn-fantasma btn-icone entrada-acao" id="btnCopiarLinkConvite" aria-label="Copiar link">
+                        <i class="ph ph-copy" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-rodape">
+            <button type="button" class="btn btn-primario" id="btnConcluirModalCredenciais">Concluir</button>
+        </div>
+    </dialog>
+
+    <!-- Confirmação de remoção -->
+    <dialog class="modal" id="modalConfirmarRemocao" aria-labelledby="tituloModalConfirmarRemocao">
+        <div class="modal-cabecalho">
+            <div>
+                <h2 class="modal-titulo" id="tituloModalConfirmarRemocao">Remover usuário?</h2>
+                <p class="texto-apoio" id="subtituloModalConfirmarRemocao">O acesso é encerrado na hora.</p>
+            </div>
+            <button type="button" class="btn btn-fantasma btn-icone" id="btnFecharModalConfirmarRemocao" aria-label="Fechar">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="modal-corpo">
+            <div class="alerta alerta-erro">
+                <i class="ph-fill ph-warning-circle" aria-hidden="true"></i>
+                <div class="pilha-sm" id="textoConfirmarRemocaoMembro"></div>
+            </div>
+        </div>
+        <div class="modal-rodape">
+            <button type="button" class="btn btn-fantasma" id="btnCancelarModalConfirmarRemocao">Manter</button>
+            <button type="button" class="btn btn-perigo" id="btnExecutarRemocaoMembro">
+                <i class="ph ph-trash" aria-hidden="true"></i>
+                <span>Confirmar</span>
+            </button>
+        </div>
+    </dialog>
+
+    <script type="module" src="../scripts/paginas/equipe.js?v=20261218"></script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Pagamento pendente — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/paginas-internas.css?v=20261218">
+</head>
+<body>
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+    <header class="topo-simples">
+        <a class="logo" href="../index.html">
+            <img class="logo-claro" src="../imagens/logo-marca.png" alt="" width="55" height="32">
+            <img class="logo-escuro" src="../imagens/logo-marca-escuro.png" alt="" width="55" height="32">
+            <span>Anjo Nexus</span>
+        </a>
+        <div class="linha">
+            <button id="btnAlternarTema" class="btn btn-fantasma btn-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+                <i id="iconeLua" class="ph ph-moon" aria-hidden="true"></i>
+                <i id="iconeSol" class="ph ph-sun" aria-hidden="true" hidden></i>
+            </button>
+        </div>
+    </header>
+    <main id="conteudo" class="pagina pagina-estreita pilha">
+        <header class="pagina-cabecalho">
+            <h1 class="pagina-titulo">Pagamento pendente</h1>
+            <p class="pagina-descricao">Consulte a cobrança para abrir o checkout e acessar o QR Code ou o código PIX.</p>
+        </header>
+        <div id="mensagem-feedback" class="alerta" role="status" hidden></div>
+        <section class="cartao pilha">
+            <h2 class="cartao-titulo">Dados da cobrança</h2>
+            <p>Conta · <strong id="email-destaque">E-mail indisponível</strong></p>
+            <p id="linha-agencia" hidden>Consultoria · <strong id="agencia-destaque"></strong></p>
+            <section class="pilha" id="painel-pix" hidden>
+                <h3>Pagamento via PIX</h3>
+                <img id="qr-pix" width="180" height="180" alt="QR Code da cobrança PIX" hidden>
+                <label class="campo" for="codigo-pix" hidden id="rotulo-pix">Código PIX copia e cola
+                    <textarea readonly id="codigo-pix" class="area-texto" rows="3"></textarea>
+                </label>
+                <div><button class="btn btn-fantasma" id="copiar-pix" aria-live="polite" hidden>Copiar código PIX</button></div>
+            </section>
+            <div class="linha">
+                <button id="botao-consultar-anterior" class="btn btn-primario">Consultar cobrança anterior</button>
+                <button id="botao-gerar-nova" class="btn btn-fantasma">Gerar nova cobrança</button>
+            </div>
+        </section>
+        <section class="cartao cartao-zona-perigo pilha">
+            <h2 class="cartao-titulo">Cancelar contratação</h2>
+            <p>O cancelamento exclui o cadastro pendente e libera o e-mail para um novo registro.</p>
+            <div><button id="botao-cancelar-conta" class="btn btn-perigo">Cancelar cadastro</button></div>
+            <div id="painel-confirmacao" class="pilha" hidden>
+                <strong>Confirma a exclusão deste cadastro?</strong>
+                <div class="linha"><button id="botao-confirmar-exclusao-nao" class="btn btn-fantasma">Voltar</button>
+                    <button id="botao-confirmar-exclusao-sim" class="btn btn-perigo">Sim, cancelar e excluir</button></div>
+            </div>
+        </section>
+        <nav class="linha"><a class="btn btn-fantasma" href="login.html">Fazer login</a><a class="btn btn-fantasma" href="baixar-app.html">Baixar APK</a></nav>
+    </main>
+    <script type="module" src="../scripts/paginas/pagamentoPendente.js?v=20261218"></script>
+</body>
+</html>

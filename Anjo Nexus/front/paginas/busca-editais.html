@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Radar de Editais — Anjo Nexus</title>
+    <script>
+        if (!localStorage.getItem('token_autenticacao')) {
+            window.location.replace('login.html');
+        }
+    </script>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/layout.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/radar.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/mobile-adaptive.css?v=20261218">
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
+
+    <div class="app-shell">
+        <aside class="sidebar collapsed" id="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="top-navbar">
+                <div class="header-left-slot">
+                    <button id="btnMobileMenu" class="btn-abrir-menu-mobile" type="button" aria-label="Abrir menu de navegação">
+                        <i class="ph ph-list" aria-hidden="true"></i>
+                    </button>
+                    <div class="page-brand-context">
+                        <span class="brand-symbol-mini" aria-hidden="true">
+                            <i class="ph ph-crosshair" aria-hidden="true"></i>
+                        </span>
+                        <span class="page-brand-title">Radar de Editais</span>
+                    </div>
+                    <button id="btnAlternarTema" class="btn btn-fantasma btn-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+                        <i class="ph ph-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div id="container-seletor-global"></div>
+            </header>
+
+            <main id="conteudo-principal" class="pagina radar-pagina">
+                <div class="pagina-cabecalho">
+                    <div class="pagina-titulo-linha">
+                        <h1 class="pagina-titulo">Radar de Editais</h1>
+                    </div>
+                    <p class="pagina-descricao">
+                        Encontre editais abertos compatíveis com a startup selecionada e envie os melhores para o Kanban.
+                    </p>
+                </div>
+
+                <div id="feedbackRadar" class="alerta" role="status" hidden></div>
+
+                <!-- Busca e filtros (no topo) -->
+                <section class="cartao radar-filtros" aria-label="Busca e filtros de editais">
+                    <div class="radar-busca-linha">
+                        <div class="entrada-grupo radar-busca">
+                            <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                            <input
+                                type="search"
+                                id="searchKeywordInput"
+                                class="entrada"
+                                placeholder="Busque por tema, tecnologia, órgão, público-alvo ou palavra-chave…"
+                                aria-label="Buscar editais por palavra-chave"
+                                autocomplete="off"
+                            >
+                            <button type="button" id="btnLimparBusca" class="btn btn-fantasma btn-icone entrada-acao" aria-label="Limpar busca" hidden>
+                                <i class="ph ph-x" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="radar-ordenar">
+                            <label for="searchSortSelect" class="radar-rotulo-inline">Ordenar por</label>
+                            <select id="searchSortSelect" class="selecao">
+                                <option value="match_desc">Relevância e compatibilidade</option>
+                                <option value="prazo_asc">Prazo mais próximo</option>
+                                <option value="orcamento_desc">Maior orçamento</option>
+                                <option value="titulo_asc">Título (A–Z)</option>
+                            </select>
+                        </div>
+
+                        <button type="button" id="btnToggleFiltrosMobile" class="btn radar-btn-filtros" aria-expanded="false" aria-controls="searchFilterRail">
+                            <i class="ph ph-sliders-horizontal" aria-hidden="true"></i>
+                            <span>Filtros</span>
+                            <span class="chip-contador" id="contadorFiltrosAtivos" hidden>0</span>
+                        </button>
+                    </div>
+
+                    <div class="radar-filtros-painel" id="searchFilterRail">
+                        <fieldset class="radar-grupo-agencias">
+                            <legend class="radar-rotulo">Agência fomentadora</legend>
+                            <div class="radar-chips">
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FINEP"><span>FINEP</span><span class="radar-chip-qtd" id="countFonteFINEP">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPESC"><span>FAPESC</span><span class="radar-chip-qtd" id="countFonteFAPESC">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPESP"><span>FAPESP</span><span class="radar-chip-qtd" id="countFonteFAPESP">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPEMIG"><span>FAPEMIG</span><span class="radar-chip-qtd" id="countFonteFAPEMIG">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPERJ"><span>FAPERJ</span><span class="radar-chip-qtd" id="countFonteFAPERJ">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPERGS"><span>FAPERGS</span><span class="radar-chip-qtd" id="countFonteFAPERGS">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPEMAT"><span>FAPEMAT</span><span class="radar-chip-qtd" id="countFonteFAPEMAT">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPEG"><span>FAPEG</span><span class="radar-chip-qtd" id="countFonteFAPEG">0</span></label>
+                                <label class="chip radar-chip"><input type="checkbox" class="filter-fonte-check" value="FAPDF"><span>FAPDF</span><span class="radar-chip-qtd" id="countFonteFAPDF">0</span></label>
+                            </div>
+                        </fieldset>
+
+                        <div class="radar-selecoes">
+                            <div class="campo">
+                                <label class="campo-rotulo" for="filterPerfilBeneficiario">Perfil do beneficiário</label>
+                                <select id="filterPerfilBeneficiario" class="selecao">
+                                    <option value="">Todos os perfis</option>
+                                    <option value="empresa_sozinha">Empresa pode concorrer sozinha</option>
+                                    <option value="pesquisador_empresa">Contratação de pesquisador pela empresa</option>
+                                    <option value="apenas_pesquisador">Apenas pesquisador / ICT</option>
+                                    <option value="consorcio">Parceria ou consórcio exigido</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label class="campo-rotulo" for="filterMatchMinimo">Compatibilidade mínima</label>
+                                <select id="filterMatchMinimo" class="selecao">
+                                    <option value="0">Qualquer percentual</option>
+                                    <option value="50">50% ou mais</option>
+                                    <option value="70">70% ou mais</option>
+                                    <option value="85">85% ou mais</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label class="campo-rotulo" for="filterOrcamentoMinimo">Orçamento mínimo</label>
+                                <select id="filterOrcamentoMinimo" class="selecao">
+                                    <option value="0">Qualquer valor</option>
+                                    <option value="250000">A partir de R$ 250 mil</option>
+                                    <option value="500000">A partir de R$ 500 mil</option>
+                                    <option value="1000000">A partir de R$ 1 milhão</option>
+                                </select>
+                            </div>
+                            <div class="campo">
+                                <label class="campo-rotulo" for="filterAbrangencia">Abrangência</label>
+                                <select id="filterAbrangencia" class="selecao">
+                                    <option value="">Todas as regiões</option>
+                                    <option value="nacional">Nacional</option>
+                                    <option value="estadual">Estadual</option>
+                                    <option value="mg">Minas Gerais (MG)</option>
+                                    <option value="mt">Mato Grosso (MT)</option>
+                                    <option value="go">Goiás (GO)</option>
+                                    <option value="df">Distrito Federal (DF)</option>
+                                    <option value="centro-oeste">Centro-Oeste</option>
+                                    <option value="regional">Regional</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="radar-filtros-rodape">
+                            <label class="chip radar-chip">
+                                <input type="checkbox" id="filterApenasFavoritos">
+                                <i class="ph ph-star" aria-hidden="true"></i>
+                                <span>Somente favoritos</span>
+                                <span class="radar-chip-qtd" id="countFavoritosBusca">0</span>
+                            </label>
+                            <button type="button" id="btnResetFilters" class="btn btn-fantasma btn-sm">
+                                <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+                                <span>Limpar filtros</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Resumo do resultado -->
+                <div class="radar-resumo" aria-live="polite">
+                    <span class="radar-contador" id="searchResultsCounter">Carregando catálogo…</span>
+                    <div class="radar-chips-ativos" id="activeFilterChips"></div>
+                </div>
+
+                <section aria-label="Resultados da busca">
+                    <div class="radar-lista" id="searchResultsList"></div>
+
+                    <!-- Paginação: os próximos editais são buscados no servidor -->
+                    <div class="radar-paginacao" id="radarPaginacao" hidden>
+                        <p class="radar-paginacao-status" id="radarPaginacaoStatus" role="status" aria-live="polite"></p>
+                        <button type="button" id="btnCarregarMais" class="btn" aria-controls="searchResultsList">
+                            <i class="ph ph-arrow-down" aria-hidden="true"></i>
+                            <span>Carregar mais editais</span>
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <dialog class="modal" id="dialogoRadarKanban" aria-labelledby="tituloRadarKanban">
+        <div class="modal-cabecalho">
+            <div>
+                <h2 class="modal-titulo" id="tituloRadarKanban">Edital enviado ao Kanban</h2>
+                <p class="texto-apoio">Oportunidade vinculada à startup selecionada</p>
+            </div>
+            <button type="button" class="btn btn-fantasma btn-icone" data-fechar-dialogo aria-label="Fechar">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="modal-corpo">
+            <p id="mensagemRadarKanban"></p>
+        </div>
+        <div class="modal-rodape">
+            <button type="button" class="btn btn-fantasma" data-fechar-dialogo>Continuar no Radar</button>
+            <a href="kanban.html" class="btn btn-primario">
+                <i class="ph ph-kanban" aria-hidden="true"></i>
+                <span>Abrir Kanban</span>
+            </a>
+        </div>
+    </dialog>
+
+    <script type="module" src="../scripts/paginas/buscaEditais.js?v=20261218"></script>
+</body>
+
+</html>

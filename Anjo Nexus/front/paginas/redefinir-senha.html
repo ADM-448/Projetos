@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Redefinir Senha — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/autenticacao.css?v=20261218">
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o formulário</a>
+
+    <div class="autenticacao">
+        <!-- 1 - Painel Institucional com Logo Oficial -->
+        <aside class="autenticacao-painel-marca" aria-label="Apresentação institucional">
+            <div class="autenticacao-marca-topo">
+                <a class="logo logo-lg" href="../index.html">
+                    <img class="logo-claro" src="../imagens/logo-marca.png" alt="" width="97" height="56">
+                    <img class="logo-escuro" src="../imagens/logo-marca-escuro.png" alt="" width="97" height="56">
+                    <span>Anjo Nexus</span>
+                </a>
+            </div>
+
+            <div class="autenticacao-marca-corpo">
+                <h1 class="autenticacao-marca-titulo">Plataforma técnica para captação de recursos e subvenção</h1>
+                <p class="autenticacao-marca-texto">
+                    Conectamos consultorias e empresas inovadoras aos editais de fomento público
+                    das principais agências brasileiras, com pipeline estruturado e geração técnica de propostas.
+                </p>
+
+                <div class="autenticacao-destaques">
+                    <div class="autenticacao-destaque">
+                        <span class="autenticacao-destaque-titulo">
+                            <i class="ph ph-crosshair" aria-hidden="true"></i>
+                            Mapeamento Contínuo
+                        </span>
+                        <span class="autenticacao-destaque-texto">
+                            Rastreamento de editais de várias entidades do Brasil: FINEP, FAPESC, FAPESP, etc.
+                        </span>
+                    </div>
+                    <div class="autenticacao-destaque">
+                        <span class="autenticacao-destaque-titulo">
+                            <i class="ph ph-sparkle" aria-hidden="true"></i>
+                            Ferramentas de apoio
+                        </span>
+                        <span class="autenticacao-destaque-texto">
+                            Criação de colaboradores, geração de minutas padronizada via IA, visualização para clientes, etc.
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="autenticacao-marca-rodape">
+                Anjo Nexus &copy; 2026. Todos os direitos reservados.
+            </footer>
+        </aside>
+
+        <!-- 2 - Painel de Redefinição de Senha com rolagem vertical -->
+        <main id="conteudo-principal" class="autenticacao-painel-form">
+            <div class="autenticacao-topo-acoes">
+                <button id="btnAlternarTema" type="button" class="btn btn-fantasma btn-icone" data-acao="alternar-tema" aria-label="Alternar tema">
+                    <i class="ph ph-moon" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="autenticacao-caixa">
+                <div class="autenticacao-cabecalho">
+                    <h2 class="autenticacao-titulo">Redefinir Senha</h2>
+                </div>
+
+                <!-- 3 - Mensagem de erro (Casos A, B, C) ou sucesso -->
+                <div id="mensagem-feedback" class="alerta" role="alert" aria-live="polite" hidden></div>
+
+                <form id="form-redefinir-senha" class="autenticacao-form" novalidate>
+                    <!-- 4 - Email de quem está fazendo a recuperação da senha -->
+                    <div class="campo">
+                        <label class="campo-rotulo" for="email">Email:</label>
+                        <div class="autenticacao-email-alvo">
+                            <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+                            <span id="email-exibicao">----@----</span>
+                        </div>
+                        <input type="hidden" id="email" name="email">
+                    </div>
+
+                    <div class="campo">
+                        <div class="campo-rotulo-linha">
+                            <label class="campo-rotulo" for="nova-senha">
+                                Senha: <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                            </label>
+                            <span class="campo-dica-direita" id="dica-nova-senha">A senha deve ter 8 caracteres*</span>
+                        </div>
+                        <div class="entrada-grupo">
+                            <input
+                                class="entrada"
+                                type="password"
+                                id="nova-senha"
+                                name="password"
+                                autocomplete="new-password"
+                                aria-describedby="dica-nova-senha erro-nova-senha lista-requisitos-senha"
+                                placeholder="Digite sua nova senha…"
+                                required
+                            >
+                            <!-- 5 - Botão para mostrar ou esconder a senha digitada -->
+                            <button
+                                type="button"
+                                class="btn btn-fantasma btn-icone entrada-acao btn-toggle-password"
+                                data-target="nova-senha"
+                                aria-controls="nova-senha"
+                                aria-pressed="false"
+                                aria-label="Mostrar nova senha"
+                            >
+                                <i class="ph ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="campo-erro" id="erro-nova-senha"></p>
+                    </div>
+
+                    <div class="campo">
+                        <label class="campo-rotulo" for="confirmar-senha">
+                            Repita a senha: <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                        </label>
+                        <div class="entrada-grupo">
+                            <input
+                                class="entrada"
+                                type="password"
+                                id="confirmar-senha"
+                                name="password_confirmation"
+                                autocomplete="new-password"
+                                aria-describedby="erro-confirmar-senha lista-requisitos-senha"
+                                placeholder="Repita sua nova senha…"
+                                required
+                            >
+                            <!-- 6 - Botão para mostrar ou esconder a senha digitada -->
+                            <button
+                                type="button"
+                                class="btn btn-fantasma btn-icone entrada-acao btn-toggle-password"
+                                data-target="confirmar-senha"
+                                aria-controls="confirmar-senha"
+                                aria-pressed="false"
+                                aria-label="Mostrar confirmação de senha"
+                            >
+                                <i class="ph ph-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="campo-erro" id="erro-confirmar-senha"></p>
+                    </div>
+
+                    <!-- 7 - Caixa de verificação de requisitos (verde/vermelho após digitar) -->
+                    <div class="autenticacao-requisitos">
+                        <ul class="checklist" id="lista-requisitos-senha" aria-label="Requisitos da senha" aria-live="polite">
+                            <li id="req-tamanho">Mínimo de 8 caracteres</li>
+                            <li id="req-coincidencia">As senhas coincidem</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-lg btn-bloco" id="botao-redefinir">
+                        Salvar nova senha
+                    </button>
+                </form>
+
+                <!-- 8 e 9 - Links para esqueci-senha.html e login.html -->
+                <div class="autenticacao-links">
+                    <p>Precisa de um novo link? <a href="esqueci-senha.html">Solicitar recuperação</a></p>
+                    <p>Lembrou a senha? <a href="login.html">Fazer login</a></p>
+                </div>
+
+                <!-- Card que leva a página baixar-app.html -->
+                <div class="banner-app-android">
+                    <div class="banner-app-texto">
+                        <span class="banner-app-titulo">
+                            <i class="ph ph-device-mobile" aria-hidden="true"></i>
+                            App mobile Android
+                        </span>
+                        <span class="banner-app-desc">Baixe o app para acompanhar as novidades pelo celular!</span>
+                    </div>
+                    <a href="baixar-app.html" class="btn btn-sm">Baixar APK</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="../scripts/paginas/redefinirSenha.js?v=20261218"></script>
+</body>
+
+</html>

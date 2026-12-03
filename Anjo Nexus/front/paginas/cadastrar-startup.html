@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Nova Startup — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/paginas-internas.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/cadastrar-startup.css?v=20261218">
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o formulário</a>
+
+    <!-- Página usada também no primeiro acesso (sem startup ainda), por isso tem cabeçalho próprio -->
+    <header class="topo-simples">
+        <a class="logo" href="inicio.html">
+            <img class="logo-claro" src="../imagens/logo-marca.png" alt="" width="55" height="32">
+            <img class="logo-escuro" src="../imagens/logo-marca-escuro.png" alt="" width="55" height="32">
+            <span>Anjo Nexus</span>
+        </a>
+        <div class="linha">
+            <span class="texto-apoio topo-simples-usuario" id="consultor-identificacao" hidden>
+                <i class="ph ph-user-circle" aria-hidden="true"></i>
+                <span id="nome-consultor-topbar"></span>
+            </span>
+            <button id="btnAlternarTema" class="btn btn-fantasma btn-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+                <i class="ph ph-moon" aria-hidden="true"></i>
+            </button>
+            <button type="button" id="botao-sair-sessao" class="btn btn-fantasma btn-sm">
+                <i class="ph ph-sign-out" aria-hidden="true"></i>
+                <span>Sair</span>
+            </button>
+        </div>
+    </header>
+
+    <main id="conteudo-principal" class="pagina pagina-estreita-larga">
+        <div class="pagina-cabecalho">
+            <a href="selecionar-startup.html" class="btn btn-voltar" id="linkVoltarCadastro">
+                <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                <span>Voltar</span>
+            </a>
+            <div class="pagina-titulo-linha">
+                <h1 class="pagina-titulo">Nova startup</h1>
+            </div>
+            <p class="pagina-descricao">
+                Digite o CNPJ: os dados da Receita Federal são preenchidos sozinhos. Depois complete o perfil de inovação para melhorar o match com editais.
+            </p>
+        </div>
+
+        <form id="formulario-cadastro-startup" class="formulario" novalidate>
+            <p class="formulario-legenda">Campos marcados com <span class="campo-obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+
+            <!-- 1. Identificação -->
+            <section class="cartao" aria-labelledby="tituloSecaoFiscal">
+                <div class="cartao-cabecalho">
+                    <div>
+                        <h2 class="cartao-titulo" id="tituloSecaoFiscal">1. Identificação fiscal</h2>
+                        <p class="texto-apoio">Preenchida automaticamente pela consulta do CNPJ.</p>
+                    </div>
+                </div>
+
+                <div class="grade-campos cadastro-grade-3">
+                    <div class="campo campo-largo">
+                        <label class="campo-rotulo" for="campo-cnpj">
+                            <span>CNPJ</span>
+                            <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                        </label>
+                        <div class="cadastro-cnpj-linha">
+                            <input type="text" id="campo-cnpj" class="entrada numerico" placeholder="00.000.000/0000-00" maxlength="18" inputmode="numeric" required autocomplete="off" aria-describedby="erro-cnpj aviso-status-cnpj">
+                            <button type="button" id="botao-buscar-cnpj" class="btn">
+                                <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                                <span>Buscar dados</span>
+                            </button>
+                        </div>
+                        <p class="campo-erro" id="erro-cnpj"></p>
+                        <div id="aviso-status-cnpj" class="alerta" role="status" hidden></div>
+                    </div>
+
+                    <div class="campo campo-largo">
+                        <label class="campo-rotulo" for="campo-razao-social">
+                            <span>Razão social</span>
+                            <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                        </label>
+                        <input type="text" id="campo-razao-social" class="entrada" placeholder="Conforme a Receita Federal" required aria-describedby="erro-razao-social">
+                        <p class="campo-erro" id="erro-razao-social"></p>
+                    </div>
+
+                    <div class="campo campo-largo">
+                        <label class="campo-rotulo" for="campo-nome-fantasia">Nome fantasia <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-nome-fantasia" class="entrada" placeholder="Nome comercial da startup">
+                    </div>
+
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-data-abertura">Data de abertura <span class="campo-opcional">(opcional)</span></label>
+                        <input type="date" id="campo-data-abertura" class="entrada">
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-porte">Porte <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-porte" class="entrada" placeholder="Ex.: ME, EPP">
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-regime-tributario">Regime tributário <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-regime-tributario" class="entrada" placeholder="Ex.: Simples Nacional">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Localização -->
+            <section class="cartao" aria-labelledby="tituloSecaoLocal">
+                <div class="cartao-cabecalho">
+                    <div>
+                        <h2 class="cartao-titulo" id="tituloSecaoLocal">2. Localização</h2>
+                        <p class="texto-apoio">Usada para saber quais editais regionais a startup pode disputar.</p>
+                    </div>
+                </div>
+
+                <div class="grade-campos cadastro-grade-3">
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-cep">CEP <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-cep" class="entrada numerico" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code">
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-cidade">Cidade <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-cidade" class="entrada" autocomplete="address-level2">
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-estado">UF <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-estado" class="entrada cadastro-uf" placeholder="SP" maxlength="2" autocomplete="address-level1">
+                    </div>
+                    <div class="campo cadastro-campo-duplo">
+                        <label class="campo-rotulo" for="campo-logradouro">Endereço <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-logradouro" class="entrada" placeholder="Rua, avenida ou rodovia" autocomplete="address-line1">
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-numero">Número <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-numero" class="entrada">
+                    </div>
+                    <div class="campo campo-largo">
+                        <label class="campo-rotulo" for="campo-bairro">Bairro <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-bairro" class="entrada">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. Perfil de inovação -->
+            <section class="cartao" aria-labelledby="tituloSecaoInovacao">
+                <div class="cartao-cabecalho">
+                    <div>
+                        <h2 class="cartao-titulo" id="tituloSecaoInovacao">3. Perfil de inovação</h2>
+                        <p class="texto-apoio">Alimenta o Radar de Editais e a IA das minutas. Quanto mais completo, melhor o match.</p>
+                    </div>
+                </div>
+
+                <div class="formulario">
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-nicho-atuacao">Nicho de atuação <span class="campo-opcional">(opcional)</span></label>
+                        <input type="text" id="campo-nicho-atuacao" class="entrada" placeholder="Ex.: Inteligência artificial, Agritech, Healthtech">
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="campo-pitch">Pitch e resumo tecnológico <span class="campo-opcional">(opcional)</span></label>
+                        <textarea id="campo-pitch" class="area-texto cadastro-pitch" placeholder="Projetos de P&amp;D, produtos inovadores e proposta de valor da startup…"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <div id="mensagem-erro" class="alerta alerta-erro" role="alert" hidden></div>
+
+            <div class="acoes-formulario-rodape cadastro-acoes">
+                <a href="selecionar-startup.html" class="btn btn-fantasma" id="linkCancelarCadastro">Cancelar</a>
+                <button type="submit" id="botao-confirmar" class="btn btn-primario">
+                    <i class="ph ph-check" aria-hidden="true"></i>
+                    <span>Cadastrar startup</span>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <script type="module" src="../scripts/paginas/cadastrarStartup.js?v=20261218"></script>
+</body>
+
+</html>

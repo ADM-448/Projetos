@@ -1,0 +1,618 @@
+/* ==========================================================================
+   AnjoNexus — Layout Global (Barra Lateral Recolhida, Cabeçalho e Página Início)
+   Requer: tokens.css, base.css, componentes.css
+   ========================================================================== */
+
+/* mobile-adaptive.css aplica "html, body { overflow-x: hidden }", o que transforma
+   o body em contêiner de rolagem e impede a barra lateral e o cabeçalho de ficarem
+   fixos (position: sticky). "clip" corta o excesso horizontal sem esse efeito.
+   O atributo de idioma dá prioridade à regra de desktop. */
+@media (min-width: 901px) {
+    html[lang],
+    html[lang] body {
+        overflow-x: clip;
+    }
+}
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+/* ============================ BARRA LATERAL ============================ */
+#sidebar.sidebar,
+.sidebar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-lateral);
+    display: flex;
+    flex-direction: column;
+    width: 256px;
+    height: 100vh;
+    flex-shrink: 0;
+    background: var(--cor-superficie);
+    border-right: 1px solid var(--cor-borda);
+    transition: width var(--duracao-media) var(--curva-padrao);
+    overflow-x: hidden;
+}
+
+/* Começa FECHADA (recolhida) por padrão */
+#sidebar.sidebar.collapsed,
+.sidebar.collapsed {
+    width: 72px;
+}
+
+#sidebar.sidebar .sidebar-header,
+.sidebar-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-3);
+    min-height: 4.25rem;
+    padding: var(--esp-3) var(--esp-4);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+#sidebar.sidebar.collapsed .sidebar-header,
+.sidebar.collapsed .sidebar-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--esp-2);
+    padding: var(--esp-3) var(--esp-2);
+}
+
+#sidebar.sidebar .sidebar-logo,
+.sidebar-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-3);
+    color: var(--cor-texto);
+    text-decoration: none;
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-extra);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#sidebar.sidebar .sidebar-logo:hover,
+.sidebar-logo:hover {
+    text-decoration: none;
+}
+
+#sidebar.sidebar .sidebar-logo img,
+.sidebar-logo img {
+    height: 28px;
+    width: auto;
+    flex-shrink: 0;
+}
+
+#sidebar.sidebar.collapsed .sidebar-logo img,
+.sidebar.collapsed .sidebar-logo img {
+    height: 24px;
+}
+
+#sidebar.sidebar .sidebar-logo .logo-claro,
+.sidebar-logo .logo-claro { display: var(--logo-claro-display); }
+#sidebar.sidebar .sidebar-logo .logo-escuro,
+.sidebar-logo .logo-escuro { display: var(--logo-escuro-display); }
+
+/* Quando recolhido: mostra só o símbolo do logo (esconde o texto "AnjoNexus") */
+#sidebar.sidebar.collapsed .sidebar-logo-texto,
+.sidebar.collapsed .sidebar-logo-texto,
+#sidebar.sidebar.collapsed .sidebar-admin-badge,
+.sidebar.collapsed .sidebar-admin-badge {
+    display: none;
+}
+
+#sidebar.sidebar .sidebar-toggle-btn,
+.sidebar-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--controle-md);
+    height: var(--controle-md);
+    border: 1px solid transparent;
+    border-radius: var(--raio-md);
+    background: transparent;
+    color: var(--cor-texto-2);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color var(--duracao-rapida) var(--curva-padrao),
+                color var(--duracao-rapida) var(--curva-padrao);
+}
+
+#sidebar.sidebar .sidebar-toggle-btn:hover,
+.sidebar-toggle-btn:hover {
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto);
+}
+
+#sidebar.sidebar .sidebar-toggle-btn .ph,
+.sidebar-toggle-btn .ph {
+    font-size: 1.375rem;
+}
+
+#sidebar.sidebar .sidebar-admin-badge,
+.sidebar-admin-badge {
+    margin: var(--esp-3) var(--esp-4) 0;
+    padding: var(--esp-1) var(--esp-3);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-aviso-suave);
+    border: 1px solid var(--cor-aviso-borda);
+    color: var(--cor-aviso);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-forte);
+    text-align: center;
+}
+
+#sidebar.sidebar .nav-menu,
+.nav-menu {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-1);
+    padding: var(--esp-3);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#sidebar.sidebar.collapsed .nav-menu,
+.sidebar.collapsed .nav-menu {
+    padding: var(--esp-3) var(--esp-2);
+    align-items: center;
+}
+
+#sidebar.sidebar .nav-item,
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    min-height: var(--controle-md);
+    padding: 0 var(--esp-3);
+    border: 0;
+    border-radius: var(--raio-md);
+    color: var(--cor-texto-2);
+    font-size: var(--texto-md);
+    font-weight: var(--peso-medio);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--duracao-rapida) var(--curva-padrao),
+                color var(--duracao-rapida) var(--curva-padrao);
+}
+
+#sidebar.sidebar.collapsed .nav-item,
+.sidebar.collapsed .nav-item {
+    width: var(--controle-md);
+    justify-content: center;
+    padding: 0;
+}
+
+#sidebar.sidebar .nav-item .ph,
+.nav-item .ph {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+#sidebar.sidebar .nav-item:hover,
+.nav-item:hover {
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto);
+    text-decoration: none;
+}
+
+#sidebar.sidebar .nav-item.active,
+.nav-item.active {
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria-texto);
+    font-weight: var(--peso-semi);
+    border-left: 0;
+}
+
+#sidebar.sidebar.collapsed .nav-text,
+.sidebar.collapsed .nav-text,
+#sidebar.sidebar.collapsed .nav-badge,
+.sidebar.collapsed .nav-badge {
+    display: none;
+}
+
+#sidebar.sidebar .nav-badge,
+.nav-badge {
+    margin-left: auto;
+    padding: 2px var(--esp-2);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-superficie-2);
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-2);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+}
+
+#sidebar.sidebar .sidebar-footer,
+.sidebar-footer {
+    padding: var(--esp-3);
+    border-top: 1px solid var(--cor-borda);
+}
+
+#sidebar.sidebar.collapsed .sidebar-footer,
+.sidebar.collapsed .sidebar-footer {
+    display: flex;
+    justify-content: center;
+    padding: var(--esp-3) var(--esp-2);
+}
+
+#sidebar.sidebar .nav-item.nav-item-sair,
+.nav-item-sair {
+    color: var(--cor-erro);
+}
+
+#sidebar.sidebar .nav-item.nav-item-sair:hover,
+.nav-item-sair:hover {
+    background: var(--cor-erro-suave);
+    color: var(--cor-erro);
+}
+
+/* ======================= ÁREA PRINCIPAL & CABEÇALHO ======================= */
+/* Cabeçalho do Administrador Global: selo com o nome + botão do painel, numa linha só */
+.cabecalho-admin {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--esp-2);
+    min-width: 0;
+}
+
+.cabecalho-admin-selo {
+    min-width: 0;
+}
+
+.cabecalho-admin .nome-admin {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cabecalho-admin .btn {
+    flex-shrink: 0;
+}
+
+/* Telas estreitas: o selo vira só o escudo (o nome fica no title e acessível a leitores de tela) */
+@media (max-width: 640px) {
+    .cabecalho-admin-selo {
+        min-height: var(--controle-sm);
+        min-width: var(--controle-sm);
+        justify-content: center;
+    }
+
+    .cabecalho-admin .nome-admin {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--cor-fundo);
+}
+
+.top-navbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-cabecalho);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-4);
+    min-height: 4.25rem;
+    padding: 0 var(--esp-8);
+    background: var(--cor-superficie);
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.header-left-slot {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    min-width: 0;
+}
+
+.btn-abrir-menu-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--controle-md);
+    height: var(--controle-md);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.btn-abrir-menu-mobile:hover {
+    background: var(--cor-superficie-2);
+}
+
+.page-brand-context {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-3);
+    min-width: 0;
+}
+
+.brand-symbol-mini {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--raio-sm);
+    background: var(--cor-primaria-suave);
+    color: var(--cor-primaria-texto);
+    flex-shrink: 0;
+}
+
+.page-brand-title {
+    font-size: var(--texto-lg);
+    font-weight: var(--peso-forte);
+    color: var(--cor-texto);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.page-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: 0 var(--esp-3);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-primaria-suave);
+    border: 1px solid var(--cor-primaria-suave-borda);
+    color: var(--cor-primaria-texto);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+}
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--controle-md);
+    height: var(--controle-md);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+    color: var(--cor-texto-2);
+    cursor: pointer;
+    transition: background-color var(--duracao-rapida) var(--curva-padrao),
+                color var(--duracao-rapida) var(--curva-padrao),
+                border-color var(--duracao-rapida) var(--curva-padrao);
+}
+
+.theme-toggle-btn:hover {
+    background: var(--cor-superficie-2);
+    color: var(--cor-texto);
+}
+
+.theme-toggle-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+}
+
+/* ============================ PÁGINA INÍCIO ============================ */
+.inicio-boas-vindas {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--esp-6);
+    flex-wrap: wrap;
+    margin-bottom: var(--esp-8);
+}
+
+.inicio-contexto-startup {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    margin-bottom: var(--esp-2);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+    color: var(--cor-primaria-texto);
+}
+
+.inicio-grade-atalhos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--esp-6);
+}
+
+.atalho-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--esp-5);
+    min-height: 13.5rem;
+    padding: var(--esp-6);
+    background: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-lg);
+    color: var(--cor-texto);
+    text-decoration: none;
+    box-shadow: var(--sombra-sm);
+    transition: transform var(--duracao-media) var(--curva-padrao),
+                box-shadow var(--duracao-media) var(--curva-padrao),
+                border-color var(--duracao-media) var(--curva-padrao);
+}
+
+.atalho-card:hover {
+    transform: translate(-3px, -3px);
+    border-color: var(--cor-primaria-suave-borda);
+    box-shadow: var(--sombra-camada-ativa);
+    text-decoration: none;
+}
+
+.atalho-card-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--esp-3);
+}
+
+.atalho-card-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-2);
+}
+
+.atalho-card-titulo {
+    font-size: var(--texto-xl);
+    font-weight: var(--peso-forte);
+    color: var(--cor-texto);
+}
+
+.atalho-card-descricao {
+    font-size: var(--texto-md);
+    color: var(--cor-texto-2);
+    line-height: 1.5;
+}
+
+.atalho-card-acao {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--esp-2);
+    font-size: var(--texto-sm);
+    font-weight: var(--peso-semi);
+    color: var(--cor-primaria-texto);
+}
+
+/* ============================ RESPONSIVO ============================ */
+@media (max-width: 1120px) {
+    .inicio-grade-atalhos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .top-navbar {
+        padding: 0 var(--esp-4);
+    }
+
+    /* Neutraliza os 38px fixos de padding-top do mobile-adaptive.css no navegador,
+       preservando env(safe-area-inset-top) quando existir */
+    body:not(.is-capacitor) .top-navbar {
+        min-height: 0;
+    }
+
+    body:not(.is-capacitor) .top-navbar > * {
+        margin-top: calc(env(safe-area-inset-top, 0px) - 28px);
+    }
+
+    .btn-abrir-menu-mobile {
+        display: inline-flex;
+    }
+
+    .page-brand-badge {
+        display: none;
+    }
+
+    /* mobile-adaptive.css fixa fundo escuro no drawer .sidebar em <=900px;
+       ajustamos os tokens locais da .sidebar para garantir alto contraste. */
+    #sidebar.sidebar,
+    .sidebar {
+        --cor-texto: var(--escuro-texto);
+        --cor-texto-2: var(--escuro-texto-2);
+        --cor-superficie-2: var(--escuro-superficie-2);
+        --cor-borda: var(--escuro-borda);
+        --cor-primaria-suave: var(--escuro-primaria-suave);
+        --cor-primaria-texto: var(--escuro-primaria-texto);
+        --logo-claro-display: none;
+        --logo-escuro-display: inline-block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 272px;
+        transform: translateX(-100%);
+        transition: transform var(--duracao-media) var(--curva-padrao);
+        z-index: var(--z-modal);
+    }
+
+    #sidebar.sidebar.collapsed,
+    .sidebar.collapsed {
+        width: 272px;
+    }
+
+    #sidebar.sidebar.collapsed .sidebar-header,
+    .sidebar.collapsed .sidebar-header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0 var(--esp-4);
+    }
+
+    #sidebar.sidebar.collapsed .sidebar-logo,
+    .sidebar.collapsed .sidebar-logo,
+    #sidebar.sidebar.collapsed .sidebar-logo-texto,
+    .sidebar.collapsed .sidebar-logo-texto {
+        display: inline-flex;
+    }
+
+    /* Na gaveta do celular o menu fica sempre expandido. O #sidebar garante a mesma
+       especificidade das regras de "recolhido" do computador, que senão venciam */
+    #sidebar.sidebar.collapsed .nav-menu,
+    .sidebar.collapsed .nav-menu {
+        padding: var(--esp-3);
+        align-items: stretch;
+    }
+
+    #sidebar.sidebar.collapsed .nav-item,
+    .sidebar.collapsed .nav-item {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0 var(--esp-3);
+    }
+
+    #sidebar.sidebar.collapsed .nav-text,
+    .sidebar.collapsed .nav-text,
+    #sidebar.sidebar.collapsed .nav-badge,
+    .sidebar.collapsed .nav-badge {
+        display: inline;
+    }
+
+    #sidebar.sidebar.collapsed .sidebar-footer,
+    .sidebar.collapsed .sidebar-footer {
+        display: block;
+        padding: var(--esp-3);
+    }
+
+    /* Mesma especificidade do #sidebar.sidebar acima (que esconde a gaveta com translateX(-100%));
+       só com .sidebar.mobile-open a regra de esconder vencia e a gaveta nunca aparecia */
+    #sidebar.sidebar.mobile-open,
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .inicio-grade-atalhos {
+        grid-template-columns: 1fr;
+    }
+
+    .atalho-card {
+        min-height: auto;
+    }
+}

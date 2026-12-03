@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F4F6FB">
+    <link rel="icon" href="../favicon.svg?v=20261218" type="image/svg+xml">
+    <link rel="icon" href="../favicon.ico?v=20261218" sizes="any">
+    <title>Minhas Startups — Anjo Nexus</title>
+    <script src="../scripts/componentes/tema-inicial.js?v=20261218"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="../vendor/phosphor/regular/style.css?v=20261218">
+    <link rel="stylesheet" href="../vendor/phosphor/fill/style.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/tokens.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/base.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/componentes.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/layout.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/paginas-internas.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/startups.css?v=20261218">
+    <link rel="stylesheet" href="../estilos/mobile-adaptive.css?v=20261218">
+</head>
+
+<body>
+    <a class="pular-conteudo" href="#conteudo-principal">Pular para o conteúdo</a>
+
+    <div class="app-shell">
+        <aside class="sidebar collapsed" id="sidebar"></aside>
+
+        <div class="main-content">
+            <header class="top-navbar">
+                <div class="header-left-slot">
+                    <button id="btnMobileMenu" class="btn-abrir-menu-mobile" type="button" aria-label="Abrir menu de navegação">
+                        <i class="ph ph-list" aria-hidden="true"></i>
+                    </button>
+                    <div class="page-brand-context">
+                        <span class="brand-symbol-mini" aria-hidden="true">
+                            <i class="ph ph-buildings" aria-hidden="true"></i>
+                        </span>
+                        <span class="page-brand-title">Minhas Startups</span>
+                    </div>
+                    <button id="btnAlternarTema" class="btn btn-fantasma btn-icone" type="button" data-acao="alternar-tema" aria-label="Alternar tema">
+                        <i class="ph ph-moon" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div id="container-seletor-global"></div>
+            </header>
+
+            <main id="conteudo-principal" class="pagina">
+                <!-- ============ LISTA ============ -->
+                <section id="secaoListaStartups" aria-labelledby="tituloListaStartups">
+                    <div class="pagina-cabecalho">
+                        <div class="pagina-titulo-linha">
+                            <h1 class="pagina-titulo" id="tituloListaStartups">Minhas Startups</h1>
+                            <a class="btn btn-primario" href="cadastrar-startup.html" id="btnNovaStartup">
+                                <i class="ph ph-plus" aria-hidden="true"></i>
+                                <span>Nova startup</span>
+                            </a>
+                        </div>
+                        <p class="pagina-descricao">
+                            Todas as startups da sua carteira. A que está em uso aparece primeiro, com destaque.
+                        </p>
+                    </div>
+
+                    <div class="entrada-grupo startups-busca">
+                        <i class="ph ph-magnifying-glass" aria-hidden="true"></i>
+                        <input type="search" id="campoBuscaMinhasStartups" class="entrada" placeholder="Buscar por nome fantasia, razão social ou CNPJ…" aria-label="Buscar startups" autocomplete="off">
+                    </div>
+
+                    <div id="alertaListaStartups" class="alerta alerta-erro" role="alert" hidden></div>
+
+                    <div id="containerListaStartups" class="startups-lista" aria-live="polite"></div>
+                </section>
+
+                <!-- ============ DETALHES / EDIÇÃO ============ -->
+                <section id="secaoDetalhesStartup" aria-labelledby="tituloStartupSelecionada" hidden>
+                    <div class="pagina-cabecalho">
+                        <button type="button" class="btn btn-voltar" id="btnVoltarListaStartups">
+                            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                            <span>Voltar para Minhas Startups</span>
+                        </button>
+                        <div id="badgeStatusStartupAberta" class="linha"></div>
+                        <div class="pagina-titulo-linha">
+                            <h1 class="pagina-titulo" id="tituloStartupSelecionada">Dados da startup</h1>
+                        </div>
+                        <p class="pagina-descricao">Dados cadastrais, localização e perfil de inovação usados no match de editais e na geração das minutas.</p>
+                    </div>
+
+                    <div id="alertaFeedbackEdicao" class="alerta" role="status" hidden></div>
+
+                    <form id="formEditarStartupMesmaPagina" class="formulario" novalidate>
+                        <p class="formulario-legenda">Campos marcados com <span class="campo-obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+
+                        <!-- BLOCO 1: DADOS FISCAIS -->
+                        <section class="cartao" aria-labelledby="tituloBlocoFiscal">
+                            <div class="cartao-cabecalho">
+                                <h2 class="cartao-titulo" id="tituloBlocoFiscal">Dados cadastrais e fiscais</h2>
+                                <button type="button" class="btn btn-sm" id="btnSincronizarReceita">
+                                    <i class="ph ph-arrows-clockwise" aria-hidden="true"></i>
+                                    <span>Atualizar pela Receita Federal</span>
+                                </button>
+                            </div>
+
+                            <div class="grade-campos">
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoCnpj">CNPJ</label>
+                                    <input type="text" id="campoCnpj" class="entrada numerico" disabled>
+                                    <p class="campo-ajuda">O CNPJ não pode ser alterado.</p>
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoRazaoSocial">
+                                        <span>Razão social</span>
+                                        <span class="campo-obrigatorio" aria-hidden="true">*</span>
+                                    </label>
+                                    <input type="text" id="campoRazaoSocial" class="entrada" required aria-describedby="erroRazaoSocial">
+                                    <p class="campo-erro" id="erroRazaoSocial" hidden></p>
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoNomeFantasia">
+                                        <span>Nome fantasia</span>
+                                        <span class="campo-opcional">(opcional)</span>
+                                    </label>
+                                    <input type="text" id="campoNomeFantasia" class="entrada">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoDataAbertura">
+                                        <span>Data de abertura</span>
+                                        <span class="campo-opcional">(opcional)</span>
+                                    </label>
+                                    <input type="date" id="campoDataAbertura" class="entrada">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoPorte">
+                                        <span>Porte</span>
+                                        <span class="campo-opcional">(opcional)</span>
+                                    </label>
+                                    <input type="text" id="campoPorte" class="entrada" placeholder="Ex.: MEI, ME, EPP">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoRegimeTributario">
+                                        <span>Regime tributário</span>
+                                        <span class="campo-opcional">(opcional)</span>
+                                    </label>
+                                    <input type="text" id="campoRegimeTributario" class="entrada" placeholder="Ex.: Simples Nacional">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- BLOCO 2: LOCALIZAÇÃO E CONTATO -->
+                        <section class="cartao" aria-labelledby="tituloBlocoLocal">
+                            <div class="cartao-cabecalho">
+                                <h2 class="cartao-titulo" id="tituloBlocoLocal">Localização e contato</h2>
+                            </div>
+
+                            <div class="grade-campos startups-grade-endereco">
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoCep">CEP <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoCep" class="entrada numerico" inputmode="numeric" placeholder="00000-000" autocomplete="postal-code">
+                                </div>
+                                <div class="campo startups-campo-duplo">
+                                    <label class="campo-rotulo" for="campoLogradouro">Endereço <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoLogradouro" class="entrada" autocomplete="address-line1">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoNumero">Número <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoNumero" class="entrada">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoBairro">Bairro <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoBairro" class="entrada">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoCidade">Cidade <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoCidade" class="entrada" autocomplete="address-level2">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoEstado">UF <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoEstado" class="entrada startups-uf" maxlength="2" placeholder="SP" autocomplete="address-level1">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoEmail">E-mail de contato <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="email" id="campoEmail" class="entrada" placeholder="contato@empresa.com.br" autocomplete="email" spellcheck="false" aria-describedby="erroEmail">
+                                    <p class="campo-erro" id="erroEmail" hidden></p>
+                                </div>
+                                <div class="campo startups-campo-duplo">
+                                    <label class="campo-rotulo" for="campoTelefone">Telefone / WhatsApp <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="tel" id="campoTelefone" class="entrada" placeholder="(00) 00000-0000" autocomplete="tel">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- BLOCO 3: ATIVIDADES E PITCH -->
+                        <section class="cartao" aria-labelledby="tituloBlocoNegocio">
+                            <div class="cartao-cabecalho">
+                                <div>
+                                    <h2 class="cartao-titulo" id="tituloBlocoNegocio">Atuação e diferenciais</h2>
+                                    <p class="texto-apoio">Esses textos alimentam o cálculo de compatibilidade e a IA das minutas.</p>
+                                </div>
+                            </div>
+
+                            <div class="formulario">
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoNichoAtuacao">Nicho principal e tecnologias-chave <span class="campo-opcional">(opcional)</span></label>
+                                    <input type="text" id="campoNichoAtuacao" class="entrada" placeholder="Ex.: Inteligência artificial aplicada, Agritech, IoT">
+                                </div>
+                                <div class="campo">
+                                    <label class="campo-rotulo" for="campoPitch">Pitch, proposta de valor e diferencial <span class="campo-opcional">(opcional)</span></label>
+                                    <textarea id="campoPitch" class="area-texto startups-pitch" placeholder="Descreva o produto ou serviço, o diferencial de mercado, o modelo de negócio e a capacidade técnica da equipe…"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <div class="acoes-formulario-rodape startups-acoes-form">
+                            <button type="button" class="btn btn-fantasma" id="btnCancelarEdicaoMesmaPagina">Descartar alterações</button>
+                            <button type="submit" class="btn btn-primario" id="btnSalvarEdicaoMesmaPagina">
+                                <i class="ph ph-floppy-disk" aria-hidden="true"></i>
+                                <span>Salvar alterações</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- ZONA DE PERIGO -->
+                    <section class="cartao cartao-zona-perigo startups-zona-perigo" id="secaoZonaPerigoStartup" aria-labelledby="tituloZonaPerigoStartup" hidden>
+                        <div class="cartao-cabecalho">
+                            <div>
+                                <h2 class="cartao-titulo" id="tituloZonaPerigoStartup">
+                                    <i class="ph-fill ph-warning" aria-hidden="true"></i>
+                                    <span>Zona de Perigo</span>
+                                </h2>
+                                <p class="texto-apoio">
+                                    Remove a startup da carteira e libera 1 vaga no plano na hora. O Kanban, os documentos e as minutas dela deixam de ficar acessíveis e são apagados definitivamente após 30 dias (LGPD).
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" class="btn btn-perigo" id="btnAbrirModalExcluirStartup">
+                                <i class="ph ph-trash" aria-hidden="true"></i>
+                                <span>Excluir startup</span>
+                            </button>
+                        </div>
+                    </section>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Confirmação de exclusão -->
+    <dialog class="modal" id="modalExcluirStartup" aria-labelledby="tituloModalExcluirStartup">
+        <div class="modal-cabecalho">
+            <div>
+                <h2 class="modal-titulo" id="tituloModalExcluirStartup">Excluir startup?</h2>
+                <p class="texto-apoio">Esta ação libera 1 vaga no seu plano.</p>
+            </div>
+            <button type="button" class="btn btn-fantasma btn-icone" id="btnFecharModalExcluirStartup" aria-label="Fechar">
+                <i class="ph ph-x" aria-hidden="true"></i>
+            </button>
+        </div>
+        <div class="modal-corpo pilha">
+            <div class="alerta alerta-erro">
+                <i class="ph-fill ph-warning-circle" aria-hidden="true"></i>
+                <div>
+                    <p><strong id="nomeStartupModalExcluir">Esta startup</strong> será removida da carteira, junto com o acesso ao Kanban, aos documentos e às minutas.</p>
+                    <p>Os dados são apagados definitivamente após 30 dias, conforme a LGPD.</p>
+                </div>
+            </div>
+            <div id="feedbackModalExcluirStartup" class="alerta alerta-erro" role="alert" hidden></div>
+        </div>
+        <div class="modal-rodape">
+            <button type="button" class="btn btn-fantasma" id="btnCancelarModalExcluirStartup">Manter startup</button>
+            <button type="button" class="btn btn-perigo" id="btnConfirmarExclusaoStartup">
+                <i class="ph ph-trash" aria-hidden="true"></i>
+                <span>Sim, excluir</span>
+            </button>
+        </div>
+    </dialog>
+
+    <!-- Arquivos anexados -->
+    <dialog id="dialogoArquivos" class="modal modal-largo" aria-labelledby="tituloArquivos">
+        <div class="modal-cabecalho">
+            <div>
+                <h2 class="modal-titulo" id="tituloArquivos">Arquivos anexados</h2>
+                <p class="texto-apoio" id="resumoArquivos"></p>
+            </div>
+            <form method="dialog">
+                <button class="btn btn-fantasma btn-icone" aria-label="Fechar">
+                    <i class="ph ph-x" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+        <div class="modal-corpo">
+            <p id="avisoArquivos" role="status" class="texto-apoio"></p>
+            <ul id="listaArquivos" class="startups-arquivos"></ul>
+        </div>
+        <div class="modal-rodape">
+            <form method="dialog"><button class="btn">Fechar</button></form>
+        </div>
+    </dialog>
+
+    <script type="module" src="../scripts/paginas/minhasStartups.js?v=20261218"></script>
+</body>
+
+</html>
